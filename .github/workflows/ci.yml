@@ -84,7 +84,7 @@ jobs:
         run: npx playwright test --project=chromium
 
       - name: Configuration has no drift after tests
-        run: ddev drush config:status --format=list | tee /tmp/drift.txt && test ! -s /tmp/drift.txt
+        run: ddev drush config:status 2>&1 | tee /tmp/drift.txt && grep -q "No differences between DB and sync directory" /tmp/drift.txt
 
       - name: Audit chain intact after tests
         run: ddev drush hrflow:audit-verify
