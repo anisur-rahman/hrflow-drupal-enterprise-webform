@@ -2,6 +2,8 @@
 
 Access is enforced by route requirements; menus only show links the user can open.
 
+Main navigation: **Home · Applications ▾** (form, my applications, track) **· Dashboards ▾** (HR, manager, Finance, IT) **· Reports ▾** (reports, audit log, API docs) **· Help ▾** (help, benefits guide, accessibility, privacy, catalog, departments). Dropdowns with no accessible links are not shown. The footer repeats the information pages and policies.
+
 | # | Page | Path | Who |
 |---|---|---|---|
 | 1 | Home (role-aware task cards) | `/` (`/hrflow`) | Everyone |

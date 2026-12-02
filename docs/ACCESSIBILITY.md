@@ -9,6 +9,7 @@
 - **Dynamic updates**: department→division and computed totals update via AJAX into `aria-live` regions; Webform announces recalculated totals.
 - **No layout shift on blur**: live hint regions reserve their space so controls don't move under the pointer (found and fixed by the e2e suite).
 - **Electronic signature** is typed, not drawn, so it works with keyboards, switch devices and speech input.
+- **Navigation**: USWDS header; dropdown parents are `<button aria-expanded aria-controls>` (Enter/Space to open, Escape to close), the current page has `aria-current="page"` and its section is marked; on small screens the menu becomes a slide-out with expandable sections.
 - **Keyboard**: skip link is the first focusable element; focus indicator is a 4px solid outline with offset (2.4.7, 2.4.11).
 - **Reflow** at 320 CSS px without horizontal scrolling (1.4.10); step labels collapse on narrow screens while counters remain.
 - `prefers-reduced-motion` and Windows forced-colors mode are respected.

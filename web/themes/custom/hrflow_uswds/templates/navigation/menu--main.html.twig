@@ -1,8 +1,30 @@
+{#
+/**
+ * @file
+ * Main navigation as a USWDS basic header with dropdowns.
+ *
+ * Dropdown parents are <button>s that toggle their submenu (uswds.min.js
+ * manages aria-expanded, Escape and outside clicks). Items the user cannot
+ * access never reach this template.
+ */
+#}
 {% if items %}
   <ul class="usa-nav__primary usa-accordion">
     {% for item in items %}
       <li class="usa-nav__primary-item">
-        <a class="usa-nav-link{{ item.is_current ? ' usa-current' }}" href="{{ item.url }}"{% if item.is_current %} aria-current="page"{% endif %}><span>{{ item.title }}</span></a>
+        {% if item.is_dropdown %}
+          {% set submenu_id = 'hrflow-nav-' ~ item.title|clean_id %}
+          <button type="button" class="usa-accordion__button usa-nav__link{{ item.is_current ? ' usa-current' }}" aria-expanded="false" aria-controls="{{ submenu_id }}"><span>{{ item.title }}</span></button>
+          <ul id="{{ submenu_id }}" class="usa-nav__submenu" hidden>
+            {% for child in item.below %}
+              <li class="usa-nav__submenu-item">
+                <a href="{{ child.url }}"{% if child.is_current %} class="usa-current" aria-current="page"{% endif %}><span>{{ child.title }}</span></a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <a class="usa-nav-link{{ item.is_current ? ' usa-current' }}" href="{{ item.url }}"{% if item.is_current %} aria-current="page"{% endif %}><span>{{ item.title }}</span></a>
+        {% endif %}
       </li>
     {% endfor %}
   </ul>

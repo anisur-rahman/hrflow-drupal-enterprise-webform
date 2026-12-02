@@ -125,3 +125,13 @@ body { background: var(--hrflow-paper); color: var(--hrflow-ink); }
 /* Webform "required field" legend uses an empty span; give it the same asterisk as labels. */
 .form-required:empty::after { content: "*"; font-weight: 700; margin-right: 0.25rem; }
 .usa-fieldset + .usa-fieldset, .usa-form-group + .usa-fieldset, .usa-fieldset { margin-top: 1.5rem; }
+
+/* Dropdown navigation (desktop): solid black panel, underlined hover/current. */
+@media (min-width: 64em) {
+  .hrflow-header .usa-nav__submenu { background-color: var(--hrflow-ink); min-width: 15rem; }
+  .hrflow-header .usa-nav__submenu .usa-nav__submenu-item a { color: var(--hrflow-paper); }
+  .hrflow-header .usa-nav__submenu .usa-nav__submenu-item a:hover,
+  .hrflow-header .usa-nav__submenu .usa-current { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .hrflow-header .usa-nav__submenu a:focus-visible { outline-color: var(--hrflow-paper) !important; outline-offset: -0.25rem; }
+  .hrflow-header .usa-nav__primary button[aria-expanded="true"] { background-color: var(--hrflow-ink); color: var(--hrflow-paper); }
+}

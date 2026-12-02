@@ -56,6 +56,11 @@ test('documentation screenshots', async ({ page }) => {
   await login(page, 'demo_hr');
   await page.goto('/hrflow/dashboard/hr');
   await shot(page, '07-dashboard-hr');
+  await page.setViewportSize({ width: 1280, height: 420 });
+  await page.getByRole('button', { name: 'Help' }).click();
+  await shot(page, '26-navigation-dropdown', false);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.getByRole('button', { name: 'Help' }).click();
   await page.goto(`/hrflow/applications/${tracking}`);
   await shot(page, '08-application-detail-hr');
   const fresh = createApplication('demo_employee', 'Information Technology', true);
@@ -87,6 +92,9 @@ test('documentation screenshots', async ({ page }) => {
   await login(page, 'demo_employee');
   await page.goto('/onboarding');
   await shot(page, '18-mobile-form', false);
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByRole('button', { name: 'Applications' }).click();
+  await shot(page, '27-navigation-mobile', false);
 });
 
 test('admin UI, sign-in and Mailpit screenshots', async ({ page }) => {

@@ -201,47 +201,70 @@ class DemoSeeder {
   /**
    * Seeds pages.
    */
+  /**
+   * Creates resource pages and their footer / Help menu links.
+   */
   private function seedPages(): int {
+    // Slug => [title, also listed under the main menu's "Help" dropdown].
     $pages = [
-      'help' => 'Help and frequently asked questions',
-      'benefits-guide' => 'Benefits guide',
-      'accessibility' => 'Accessibility statement',
-      'privacy' => 'Privacy and security notice',
-      'code-of-conduct' => 'Code of conduct',
-      'it-acceptable-use' => 'IT acceptable use and security policy',
+      'help' => ['Help and frequently asked questions', TRUE],
+      'benefits-guide' => ['Benefits guide', TRUE],
+      'accessibility' => ['Accessibility statement', TRUE],
+      'privacy' => ['Privacy and security notice', TRUE],
+      'code-of-conduct' => ['Code of conduct', FALSE],
+      'it-acceptable-use' => ['IT acceptable use and security policy', FALSE],
     ];
     $node_storage = $this->entityTypeManager->getStorage('node');
     $alias_storage = $this->entityTypeManager->getStorage('path_alias');
-    $menu_storage = $this->entityTypeManager->getStorage('menu_link_content');
     $created = 0;
     $weight = 0;
-    foreach ($pages as $slug => $title) {
-      if ($alias_storage->loadByProperties(['alias' => '/' . $slug])) {
+    foreach ($pages as $slug => [$title, $in_main_menu]) {
+      $aliases = $alias_storage->loadByProperties(['alias' => '/' . $slug]);
+      if ($aliases) {
+        $node = $node_storage->load((int) substr(reset($aliases)->getPath(), strlen('/node/')));
+      }
+      else {
+        $node = $node_storage->create([
+          'type' => 'hrflow_resource',
+          'title' => $title,
+          'field_hrflow_body' => ['value' => file_get_contents(dirname(__DIR__) . "/content/$slug.html"), 'format' => 'basic_html'],
+          'path' => ['alias' => '/' . $slug],
+          'status' => 1,
+          'uid' => 1,
+        ]);
+        $node->save();
+        $created++;
+      }
+      if (!$node) {
         continue;
       }
-      $node = $node_storage->create([
-        'type' => 'hrflow_resource',
-        'title' => $title,
-        'field_hrflow_body' => ['value' => file_get_contents(dirname(__DIR__) . "/content/$slug.html"), 'format' => 'basic_html'],
-        'path' => ['alias' => '/' . $slug],
-        'status' => 1,
-        'uid' => 1,
-      ]);
-      $node->save();
-      $menu_storage->create([
-        'title' => $title,
-        'link' => ['uri' => 'entity:node/' . $node->id()],
-        'menu_name' => 'footer',
-        'weight' => $weight++,
-      ])->save();
-      $created++;
+      $this->ensureMenuLink($node->id(), $title, 'footer', '', $weight);
+      if ($in_main_menu) {
+        $this->ensureMenuLink($node->id(), $title, 'main', 'hrflow_site.help_group', $weight);
+      }
+      $weight++;
     }
     return $created;
   }
 
   /**
-   * Seeds applications.
+   * Creates a menu link to a node unless the menu already has one.
    */
+  private function ensureMenuLink(int|string $nid, string $title, string $menu, string $parent, int $weight): void {
+    $storage = $this->entityTypeManager->getStorage('menu_link_content');
+    $uri = 'entity:node/' . $nid;
+    if ($storage->loadByProperties(['menu_name' => $menu, 'link.uri' => $uri])) {
+      return;
+    }
+    $storage->create([
+      'title' => $title,
+      'link' => ['uri' => $uri],
+      'menu_name' => $menu,
+      'parent' => $parent,
+      'weight' => $weight,
+    ])->save();
+  }
+
   private function seedApplications(int $count): int {
     $hr = $this->loadUser('demo_hr');
     $finance = $this->loadUser('demo_finance');

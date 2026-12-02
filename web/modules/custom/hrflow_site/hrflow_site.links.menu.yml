@@ -1,50 +1,114 @@
+# Main navigation. Parent items use <nolink> and render as USWDS dropdown
+# buttons; each child is hidden automatically when the user lacks access to
+# its route, and the theme drops a dropdown whose children are all hidden.
 hrflow_site.home:
   title: 'Home'
   route_name: hrflow_dashboard.home
   menu_name: main
   weight: -50
+
+hrflow_site.onboarding_group:
+  title: 'Applications'
+  route_name: '<nolink>'
+  menu_name: main
+  weight: -40
 hrflow_site.onboarding:
   title: 'Onboarding form'
+  description: 'Start or continue the 10-step onboarding eForm.'
   route_name: entity.webform.canonical
   route_parameters:
     webform: employee_onboarding
+  parent: hrflow_site.onboarding_group
   menu_name: main
-  weight: -40
+  weight: 0
 hrflow_site.mine:
   title: 'My applications'
   route_name: hrflow_workflow.my_applications
+  parent: hrflow_site.onboarding_group
+  menu_name: main
+  weight: 1
+hrflow_site.track_main:
+  title: 'Track an application'
+  route_name: hrflow_workflow.track
+  parent: hrflow_site.onboarding_group
+  menu_name: main
+  weight: 2
+
+hrflow_site.dashboards:
+  title: 'Dashboards'
+  route_name: '<nolink>'
   menu_name: main
   weight: -30
 hrflow_site.hr:
-  title: 'HR'
+  title: 'HR dashboard'
   route_name: hrflow_dashboard.hr
+  parent: hrflow_site.dashboards
+  menu_name: main
+  weight: 0
+hrflow_site.manager:
+  title: 'Manager dashboard'
+  route_name: hrflow_dashboard.manager
+  parent: hrflow_site.dashboards
+  menu_name: main
+  weight: 1
+hrflow_site.finance:
+  title: 'Finance dashboard'
+  route_name: hrflow_dashboard.finance
+  parent: hrflow_site.dashboards
+  menu_name: main
+  weight: 2
+hrflow_site.it:
+  title: 'IT dashboard'
+  route_name: hrflow_dashboard.it
+  parent: hrflow_site.dashboards
+  menu_name: main
+  weight: 3
+
+hrflow_site.reports_group:
+  title: 'Reports'
+  route_name: '<nolink>'
   menu_name: main
   weight: -20
-hrflow_site.manager:
-  title: 'Manager'
-  route_name: hrflow_dashboard.manager
-  menu_name: main
-  weight: -19
-hrflow_site.finance:
-  title: 'Finance'
-  route_name: hrflow_dashboard.finance
-  menu_name: main
-  weight: -18
-hrflow_site.it:
-  title: 'IT'
-  route_name: hrflow_dashboard.it
-  menu_name: main
-  weight: -17
 hrflow_site.reports:
-  title: 'Reports'
+  title: 'Reports and CSV export'
   route_name: hrflow_reports.page
+  parent: hrflow_site.reports_group
   menu_name: main
-  weight: -10
+  weight: 0
 hrflow_site.audit:
   title: 'Audit log'
   route_name: view.hrflow_audit_log.page_audit
+  parent: hrflow_site.reports_group
   menu_name: main
-  weight: -9
+  weight: 1
+hrflow_site.api_main:
+  title: 'API documentation'
+  route_name: hrflow_api.docs
+  parent: hrflow_site.reports_group
+  menu_name: main
+  weight: 2
+
+# Content pages (Help, Benefits guide, …) are added under this parent by
+# drush hrflow:seed, because they are content rather than configuration.
+hrflow_site.help_group:
+  title: 'Help'
+  route_name: '<nolink>'
+  menu_name: main
+  weight: -10
+hrflow_site.catalog_main:
+  title: 'Equipment and benefits catalog'
+  route_name: hrflow_dashboard.catalog
+  parent: hrflow_site.help_group
+  menu_name: main
+  weight: 20
+hrflow_site.departments_main:
+  title: 'Departments directory'
+  route_name: hrflow_dashboard.departments
+  parent: hrflow_site.help_group
+  menu_name: main
+  weight: 21
+
+# Footer.
 hrflow_site.track:
   title: 'Track an application'
   route_name: hrflow_workflow.track

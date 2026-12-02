@@ -17,9 +17,10 @@ Last verified: 2026-12-02 on macOS (Apple Silicon) with Docker Desktop 29.2, DDE
 | Private documents, security headers, disabled registration | Playwright `security.spec.ts` |
 | Audit log integrity | Kernel `AuditLoggerTest`; `drush hrflow:audit-verify` in install and after the workflow test |
 | Accessibility (automated) | axe-core WCAG 2.0–2.2 A/AA on 30+ page states, skip link, 320 px reflow — 0 violations |
+| Role-aware dropdown navigation (desktop + mobile, keyboard) | Playwright `navigation.spec.ts` |
 | Code quality | PHPCS Drupal + DrupalPractice: clean; PHPStan level 5: clean; PHPUnit 70 tests / 738 assertions |
 
-Totals at last run: **PHPUnit 70/70, Playwright 25/25.**
+Totals at last run: **PHPUnit 70/70, Playwright 28/28.**
 
 ## Defects found and fixed during verification
 

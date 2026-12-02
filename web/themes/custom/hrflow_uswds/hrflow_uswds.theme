@@ -186,18 +186,44 @@ function hrflow_uswds_preprocess_webform_progress_tracker(array &$variables): vo
 
 /**
  * Implements hook_preprocess_menu().
+ *
+ * Marks the current link (and the dropdown that contains it) and removes
+ * <nolink> dropdown parents whose children are all inaccessible.
  */
 function hrflow_uswds_preprocess_menu(array &$variables): void {
   $current = \Drupal::service('path.current')->getPath();
-  $alias = \Drupal::service('path_alias.manager')->getAliasByPath($current);
-  $front = \Drupal::config('system.site')->get('page.front');
-  foreach ($variables['items'] as &$item) {
-    $path = $item['url']->toString();
-    $exact = $path === $alias || $path === $current;
-    // The front page link is only current on the front page itself; other
-    // links are also current on their sub-pages (e.g. a dashboard's items).
-    $is_front = $path === '/' || $path === base_path() || $path === $front;
-    $item['is_current'] = $exact || (!$is_front && str_starts_with($alias . '/', rtrim($path, '/') . '/'));
-  }
+  $context = [
+    'current' => $current,
+    'alias' => \Drupal::service('path_alias.manager')->getAliasByPath($current),
+    'front' => \Drupal::config('system.site')->get('page.front'),
+  ];
+  $variables['items'] = _hrflow_uswds_menu_items($variables['items'], $context);
   $variables['#cache']['contexts'][] = 'url.path';
+}
+
+/**
+ * Recursively flags current items and prunes empty dropdown parents.
+ */
+function _hrflow_uswds_menu_items(array $items, array $context): array {
+  foreach ($items as $key => &$item) {
+    $item['below'] = _hrflow_uswds_menu_items($item['below'] ?? [], $context);
+    $is_nolink = $item['url']->isRouted() && $item['url']->getRouteName() === '<nolink>';
+    if ($is_nolink) {
+      if (!$item['below']) {
+        unset($items[$key]);
+        continue;
+      }
+      $item['is_current'] = (bool) array_filter(array_column($item['below'], 'is_current'));
+      $item['is_dropdown'] = TRUE;
+      continue;
+    }
+    $path = $item['url']->toString();
+    $exact = $path === $context['alias'] || $path === $context['current'];
+    // The front page link is only current on the front page itself; other
+    // links are also current on their sub-pages (e.g. an application page).
+    $is_front = $path === '/' || $path === base_path() || $path === $context['front'];
+    $item['is_current'] = $exact || (!$is_front && str_starts_with($context['alias'] . '/', rtrim($path, '/') . '/'));
+    $item['is_dropdown'] = FALSE;
+  }
+  return $items;
 }
