@@ -4,7 +4,7 @@
 |---|---|---|---|
 | Unit | PHPUnit 11 | `web/modules/custom/*/tests/src/Unit` | 66 tests |
 | Kernel (real DB) | PHPUnit 11 + SQLite | `web/modules/custom/*/tests/src/Kernel` | 4 tests |
-| End-to-end | Playwright (Chromium) | `tests/e2e/*.spec.ts` | 28 tests |
+| End-to-end | Playwright (Chromium) | `tests/e2e/*.spec.ts` | 29 tests |
 | Accessibility | axe-core via `@axe-core/playwright` | inside the e2e suite | 30+ page states |
 | Standards | PHPCS (Drupal, DrupalPractice), PHPStan level 5 | `phpcs.xml.dist`, `phpstan.neon.dist` | — |
 
@@ -34,7 +34,7 @@ The e2e tests sign in with `drush user:login` one-time links (no passwords) and 
 - **E2E `api`**: 401 anonymous, field filtering per role, 404 for other departments, CSRF requirement, decision via API, 400 on bad paging, OpenAPI document.
 - **E2E `security`**: headers, anonymous redirects, disabled registration, private files not public, Webform URLs denied, field-checked document downloads with audit, CSV row/field filtering.
 - **E2E `drafts`**: save draft, resume from My applications.
-- **E2E `navigation`**: menu items per role (anonymous, employee, Finance, admin), dropdown keyboard open/Escape close, current-section marking, mobile menu, axe on open menus.
+- **E2E `navigation`**: menu items per role (anonymous, employee, Finance, admin), dropdown keyboard open/Escape close, current-section marking, mobile menu, axe on open menus; developer guide page restricted to admins, anchors, axe and 320 px reflow.
 
 ## CI
 

@@ -135,3 +135,15 @@ body { background: var(--hrflow-paper); color: var(--hrflow-ink); }
   .hrflow-header .usa-nav__submenu a:focus-visible { outline-color: var(--hrflow-paper) !important; outline-offset: -0.25rem; }
   .hrflow-header .usa-nav__primary button[aria-expanded="true"] { background-color: var(--hrflow-ink); color: var(--hrflow-paper); }
 }
+
+/* Developer guide (rendered Markdown). */
+.hrflow-guide { max-width: 80ch; }
+.hrflow-guide h2 { border-top: 3px solid var(--hrflow-ink); padding-top: 1rem; margin-top: 2.5rem; }
+.hrflow-guide .hrflow-scroll { overflow-x: auto; margin: 1rem 0; }
+.hrflow-guide .hrflow-scroll table { margin: 0; }
+.hrflow-guide pre { background: var(--hrflow-ink); color: var(--hrflow-paper); padding: 1rem; overflow-x: auto; font-size: 0.85rem; max-width: 100%; }
+.hrflow-guide pre code { background: none; color: inherit; }
+.hrflow-guide :not(pre) > code { background: var(--hrflow-wash); color: var(--hrflow-ink); padding: 0 0.25rem; font-size: 0.9em; }
+.hrflow-guide blockquote { border-left: 0.5rem solid var(--hrflow-ink); margin-left: 0; padding: 0.25rem 1rem; background: var(--hrflow-wash); }
+/* Long file paths in inline code must wrap on narrow screens (reflow). */
+.hrflow-guide :not(pre) > code, .hrflow-guide p, .hrflow-guide li { overflow-wrap: anywhere; }

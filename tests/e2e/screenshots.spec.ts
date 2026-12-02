@@ -112,6 +112,9 @@ test('admin UI, sign-in and Mailpit screenshots', async ({ page }) => {
   await shot(page, '22-admin-hrflow-settings', false);
   await page.goto('/admin/people');
   await shot(page, '23-admin-people-roles', false);
+  await login(page, 'demo_admin');
+  await page.goto('/hrflow/developer-guide');
+  await shot(page, '28-developer-guide', false);
 
   // Mailpit (DDEV) inbox with workflow notifications.
   createApplication('demo_employee', 'Information Technology', false);

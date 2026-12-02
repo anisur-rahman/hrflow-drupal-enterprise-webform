@@ -107,6 +107,13 @@ hrflow_site.departments_main:
   parent: hrflow_site.help_group
   menu_name: main
   weight: 21
+hrflow_site.developer_guide:
+  title: 'Developer guide'
+  description: 'How the application was built and how to work on it (administrators).'
+  route_name: hrflow_dashboard.developer_guide
+  parent: hrflow_site.help_group
+  menu_name: main
+  weight: 30
 
 # Footer.
 hrflow_site.track:

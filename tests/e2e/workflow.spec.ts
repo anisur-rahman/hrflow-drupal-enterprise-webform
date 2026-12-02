@@ -1,6 +1,16 @@
 import { expect, test, type Page } from '@playwright/test';
 import { choose, createApplication, drush, login } from './helpers';
 
+/**
+ * Finds the application on a dashboard. Queues are paged oldest-first, so a
+ * long-lived local database may push it past page 1; use the tracking filter
+ * of the "all applications" table instead.
+ */
+async function expectOnDashboard(page: Page, dashboard: string, tracking: string) {
+  await page.goto(`/hrflow/dashboard/${dashboard}?tracking=${tracking}`);
+  await expect(page.getByRole('region', { name: /All applications/ }).getByRole('link', { name: tracking })).toBeVisible();
+}
+
 async function decide(page: Page, tracking: string, decision: 'approve' | 'reject', comment = '') {
   await page.goto(`/hrflow/applications/${tracking}/decision`);
   await choose(page, `input[name="decision"][value="${decision}"]`);
@@ -21,8 +31,7 @@ test.describe('Multilevel approval workflow', () => {
 
     // HR: appears in the HR queue; rejection needs a reason; then approve.
     await login(page, 'demo_hr');
-    await page.goto('/hrflow/dashboard/hr');
-    await expect(page.getByRole('region', { name: /Work queue/ }).getByRole('link', { name: tracking })).toBeVisible();
+    await expectOnDashboard(page, 'hr', tracking);
     await decide(page, tracking, 'reject', 'too short');
     await expect(page.locator('.usa-error-message')).toContainText('at least 10 characters');
     await decide(page, tracking, 'approve');
@@ -35,20 +44,17 @@ test.describe('Multilevel approval workflow', () => {
 
     // The IT department manager approves; equipment over $2,000 routes to Finance.
     await login(page, 'demo_manager');
-    await page.goto('/hrflow/dashboard/manager');
-    await expect(page.getByRole('region', { name: /Work queue/ }).getByRole('link', { name: tracking })).toBeVisible();
+    await expectOnDashboard(page, 'manager', tracking);
     await decide(page, tracking, 'approve');
     await expect(page.locator('.hrflow-alert')).toContainText('now in Finance review');
 
     await login(page, 'demo_finance');
-    await page.goto('/hrflow/dashboard/finance');
-    await expect(page.getByRole('region', { name: /Work queue/ }).getByRole('link', { name: tracking })).toBeVisible();
+    await expectOnDashboard(page, 'finance', tracking);
     await decide(page, tracking, 'approve');
     await expect(page.locator('.hrflow-alert')).toContainText('now in IT provisioning');
 
     await login(page, 'demo_it');
-    await page.goto('/hrflow/dashboard/it');
-    await expect(page.getByRole('region', { name: /Work queue/ }).getByRole('link', { name: tracking })).toBeVisible();
+    await expectOnDashboard(page, 'it', tracking);
     await decide(page, tracking, 'approve', 'Laptop imaged and accounts created.');
     await expect(page.locator('.hrflow-alert')).toContainText('now in Completed');
 

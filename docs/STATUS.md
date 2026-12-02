@@ -20,7 +20,7 @@ Last verified: 2026-12-02 on macOS (Apple Silicon) with Docker Desktop 29.2, DDE
 | Role-aware dropdown navigation (desktop + mobile, keyboard) | Playwright `navigation.spec.ts` |
 | Code quality | PHPCS Drupal + DrupalPractice: clean; PHPStan level 5: clean; PHPUnit 70 tests / 738 assertions |
 
-Totals at last run: **PHPUnit 70/70, Playwright 28/28.**
+Totals at last run: **PHPUnit 70/70, Playwright 29/29.**
 
 ## Defects found and fixed during verification
 

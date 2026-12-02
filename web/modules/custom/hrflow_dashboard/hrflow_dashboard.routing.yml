@@ -67,3 +67,11 @@ hrflow_dashboard.catalog:
   requirements:
     # Public price catalog; it contains no personal data.
     _access: 'TRUE'
+
+hrflow_dashboard.developer_guide:
+  path: '/hrflow/developer-guide'
+  defaults:
+    _controller: '\Drupal\hrflow_dashboard\Controller\DeveloperGuideController::page'
+    _title: 'Developer guide'
+  requirements:
+    _permission: 'administer hrflow'

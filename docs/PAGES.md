@@ -2,7 +2,7 @@
 
 Access is enforced by route requirements; menus only show links the user can open.
 
-Main navigation: **Home · Applications ▾** (form, my applications, track) **· Dashboards ▾** (HR, manager, Finance, IT) **· Reports ▾** (reports, audit log, API docs) **· Help ▾** (help, benefits guide, accessibility, privacy, catalog, departments). Dropdowns with no accessible links are not shown. The footer repeats the information pages and policies.
+Main navigation: **Home · Applications ▾** (form, my applications, track) **· Dashboards ▾** (HR, manager, Finance, IT) **· Reports ▾** (reports, audit log, API docs) **· Help ▾** (help, benefits guide, accessibility, privacy, catalog, departments, and the developer guide for admins). Dropdowns with no accessible links are not shown. The footer repeats the information pages and policies.
 
 | # | Page | Path | Who |
 |---|---|---|---|
@@ -29,5 +29,6 @@ Main navigation: **Home · Applications ▾** (form, my applications, track) **�
 | 21 | Code of conduct | `/code-of-conduct` | Everyone |
 | 22 | IT acceptable use policy | `/it-acceptable-use` | Everyone |
 | 23 | HRFlow settings | `/admin/config/hrflow/settings` | HRFlow admins |
+| 24 | Developer guide (renders `docs/DEVELOPER_GUIDE.md`) | `/hrflow/developer-guide` | HRFlow admins, site administrators |
 
 Generated outputs: application PDF (`/hrflow/applications/{tracking}/pdf`), CSV (`/hrflow/reports/applications.csv`), document downloads (`/hrflow/applications/{tracking}/documents/{fid}`), REST endpoints under `/api/hrflow/v1` and the OpenAPI document.
