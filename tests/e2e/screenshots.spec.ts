@@ -88,3 +88,31 @@ test('documentation screenshots', async ({ page }) => {
   await page.goto('/onboarding');
   await shot(page, '18-mobile-form', false);
 });
+
+test('admin UI, sign-in and Mailpit screenshots', async ({ page }) => {
+  await page.context().clearCookies();
+  await page.goto('/user/login');
+  await shot(page, '19-sign-in', false);
+
+  // Site administrator (one-time link; no password needed).
+  await login(page, 'admin');
+  await page.goto('/admin');
+  await shot(page, '20-admin-dashboard', false);
+  await page.goto('/admin/structure/webform/manage/employee_onboarding');
+  await shot(page, '21-admin-webform-builder', false);
+  await page.goto('/admin/config/hrflow/settings');
+  await shot(page, '22-admin-hrflow-settings', false);
+  await page.goto('/admin/people');
+  await shot(page, '23-admin-people-roles', false);
+
+  // Mailpit (DDEV) inbox with workflow notifications.
+  createApplication('demo_employee', 'Information Technology', false);
+  const mailpit = process.env.HRFLOW_MAILPIT_URL ?? 'https://hrflow.ddev.site:8026';
+  // Show only reviewer mail so locally edited addresses never end up in docs.
+  await page.goto(`${mailpit}/search?q=${encodeURIComponent('to:demo.hr@example.invalid')}`);
+  await expect(page.getByText('[HRFlow]').first()).toBeVisible();
+  await shot(page, '24-mailpit-inbox', false);
+  await page.getByText('[HRFlow]').first().click();
+  await expect(page.getByText('This message contains no personal data').first()).toBeVisible();
+  await shot(page, '25-mailpit-notification', false);
+});
