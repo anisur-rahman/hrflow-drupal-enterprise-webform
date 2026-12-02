@@ -199,9 +199,6 @@ class DemoSeeder {
   }
 
   /**
-   * Seeds pages.
-   */
-  /**
    * Creates resource pages and their footer / Help menu links.
    */
   private function seedPages(): int {
@@ -265,6 +262,9 @@ class DemoSeeder {
     ])->save();
   }
 
+  /**
+   * Creates synthetic applications and walks them through the workflow.
+   */
   private function seedApplications(int $count): int {
     $hr = $this->loadUser('demo_hr');
     $finance = $this->loadUser('demo_finance');
