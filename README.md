@@ -15,6 +15,7 @@
   <a href="#project-structure"><b>Structure</b></a> ·
   <a href="#screenshots"><b>Screenshots</b></a> ·
   <a href="#testing"><b>Testing</b></a> ·
+  <a href="docs/DEVELOPER_GUIDE.md"><b>Developer guide</b></a> ·
   <a href="#documentation"><b>Docs</b></a> ·
   <a href="#stack"><b>Stack</b></a>
 </p>
