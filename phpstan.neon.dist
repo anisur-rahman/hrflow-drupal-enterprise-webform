@@ -3,8 +3,6 @@ parameters:
   paths:
     - web/modules/custom
     - web/themes/custom/hrflow_uswds/hrflow_uswds.theme
-  excludePaths:
-    - web/themes/custom/hrflow_uswds/node_modules
   treatPhpDocTypesAsCertain: false
   ignoreErrors:
     # Plugins, hooks and .theme code use \Drupal::service() where Drupal
