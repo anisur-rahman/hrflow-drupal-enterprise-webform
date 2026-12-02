@@ -12,8 +12,9 @@ hrflow-drupal-enterprise-webform/
 │   └── workflows/
 │       └── ci.yml               CI: composer audit, PHPCS, PHPStan, PHPUnit → DDEV install, Playwright + axe
 ├── config/
-│   └── sync/                    Exported Drupal configuration (236 files) – the site's single source of truth
+│   └── sync/                    Exported Drupal configuration (~235 files) – the site's single source of truth
 ├── docs/
+│   ├── DEVELOPER_GUIDE.md       Step-by-step: run it, how it was built, reuse it, troubleshooting
 │   ├── ARCHITECTURE.md          Modules, data model, workflow state machine (Mermaid diagrams)
 │   ├── PAGES.md                 The 23 application pages and who can open them
 │   ├── API.md                   REST endpoints, authentication, examples

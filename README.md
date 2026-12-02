@@ -44,7 +44,7 @@ A Drupal 11 employee-onboarding application: a 10-step accessible eForm, a persi
   - [Navigation](#navigation)
 - [Testing](#testing)
 - [Documentation](#documentation)
-  - [Architecture](docs/ARCHITECTURE.md) · [Pages](docs/PAGES.md) · [API](docs/API.md) · [Security](docs/SECURITY.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md) · [Status](docs/STATUS.md) · [Project structure](docs/PROJECT_STRUCTURE.md)
+  - [Developer guide](docs/DEVELOPER_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Pages](docs/PAGES.md) · [API](docs/API.md) · [Security](docs/SECURITY.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md) · [Status](docs/STATUS.md) · [Project structure](docs/PROJECT_STRUCTURE.md)
 - [Stack](#stack)
 - [License](#license)
 
@@ -182,7 +182,7 @@ npm ci && npx playwright install chromium
 npx playwright test --project=chromium  # 28 end-to-end, navigation, security and axe-core tests
 ```
 
-See [docs/TESTING.md](docs/TESTING.md). CI runs all of the above on every push (`.github/workflows/ci.yml`), including a full DDEV install.
+See [docs/TESTING.md](docs/TESTING.md). New to the project? Read the [developer guide](docs/DEVELOPER_GUIDE.md). CI runs all of the above on every push (`.github/workflows/ci.yml`), including a full DDEV install.
 
 <p align="right"><a href="#top">↑ Back to top</a></p>
 
@@ -190,6 +190,7 @@ See [docs/TESTING.md](docs/TESTING.md). CI runs all of the above on every push (
 
 | Document | Contents |
 |---|---|
+| [docs/DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md) | **Start here:** run it, how it was built step by step, reuse it in your own app, troubleshooting |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Modules, data model, workflow state machine, request flows |
 | [docs/PAGES.md](docs/PAGES.md) | The 20+ application pages and who can open them |
 | [docs/API.md](docs/API.md) | REST endpoints, authentication, examples |
