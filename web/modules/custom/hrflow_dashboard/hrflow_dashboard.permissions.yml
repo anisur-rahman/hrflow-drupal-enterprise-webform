@@ -1,0 +1,8 @@
+access hrflow hr dashboard:
+  title: 'Access the HR dashboard'
+access hrflow manager dashboard:
+  title: 'Access the manager dashboard'
+access hrflow finance dashboard:
+  title: 'Access the finance dashboard'
+access hrflow it dashboard:
+  title: 'Access the IT dashboard'

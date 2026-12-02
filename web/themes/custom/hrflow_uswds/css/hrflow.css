@@ -1,0 +1,127 @@
+/**
+ * HRFlow layer on top of the compiled black-and-white USWDS theme.
+ * Body text #1b1b1b on #fff = 17.4:1; hint text #565c65-equivalent gray-60.
+ */
+:root {
+  --hrflow-ink: #1b1b1b;
+  --hrflow-paper: #ffffff;
+  --hrflow-rule: #1b1b1b;
+  --hrflow-muted: #454545;
+  --hrflow-wash: #f0f0f0;
+}
+body { background: var(--hrflow-paper); color: var(--hrflow-ink); }
+
+/* Focus: thick, offset, always visible (WCAG 2.4.7 / 2.4.13). */
+:focus-visible { outline: 0.25rem solid var(--hrflow-ink) !important; outline-offset: 0.25rem; }
+.hrflow-main:focus { outline: none; }
+
+/* Demo banner */
+.hrflow-demo-banner { background: var(--hrflow-ink); color: var(--hrflow-paper); font-size: 0.875rem; }
+.hrflow-demo-banner p { margin: 0; padding: 0.4rem 0; max-width: none; }
+
+/* Header */
+.hrflow-header { border-bottom: 3px solid var(--hrflow-ink); }
+.hrflow-logo a { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--hrflow-ink); text-decoration: none; }
+.hrflow-logo a:hover span { text-decoration: underline; }
+.hrflow-logo__mark { flex: none; }
+@media (min-width: 64em) {
+  .hrflow-header .usa-nav-container { max-width: 87.5rem; }
+  .hrflow-header .usa-nav__primary > .usa-nav__primary-item > a { padding: 1rem 0.6rem; }
+  .hrflow-header .usa-nav__primary-item > .usa-current::after { background-color: var(--hrflow-ink); height: 0.35rem; }
+}
+
+/* Main */
+.hrflow-main { padding: 1.5rem 0 3rem; min-height: 60vh; }
+.hrflow-main h1 { font-size: 2.25rem; line-height: 1.15; margin: 0.5rem 0 1rem; }
+.hrflow-main h2 { margin-top: 2rem; }
+.hrflow-main p, .hrflow-main li { max-width: 72ch; }
+
+/* Local tasks (tabs) */
+.region--content-top ul.tabs, .region--content-top nav.tabs ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.region--content-top .tabs a { display: inline-block; border: 2px solid var(--hrflow-ink); padding: 0.35rem 0.75rem; color: var(--hrflow-ink); text-decoration: none; font-weight: 600; }
+.region--content-top .tabs a.is-active, .region--content-top .tabs a:hover { background: var(--hrflow-ink); color: var(--hrflow-paper); }
+
+/* Forms */
+.usa-form-group--error { border-left-width: 0.375rem; }
+.usa-error-message::before { content: "Error: "; }
+.usa-hint--required { text-decoration: none; color: var(--hrflow-ink); font-weight: 700; }
+.field-prefix, .field-suffix { font-weight: 700; margin: 0 0.25rem; }
+.form-type-number .usa-input, .form-type-date .usa-input { max-width: 16rem; }
+.webform-submission-form .form-actions, .form-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; padding-top: 1rem; border-top: 2px solid var(--hrflow-ink); }
+.form-actions .usa-button { margin-right: 0; }
+.webform-options-display-side-by-side .usa-radio, .webform-options-display-side-by-side .usa-checkbox { display: inline-block; margin-right: 1.5rem; }
+.usa-checkbox, .usa-radio { background: transparent; }
+.webform-multiple-table table { width: 100%; }
+.webform-multiple-table .usa-input, .webform-multiple-table .usa-select { max-width: none; margin-top: 0; }
+.webform-multiple-table th { font-size: 0.85rem; }
+.webform-multiple-add { display: flex; gap: 0.5rem; align-items: center; }
+.webform-element-description, .description { color: var(--hrflow-muted); }
+.webform-computed, .js-webform-computed { font-size: 1.5rem; font-weight: 700; border: 2px solid var(--hrflow-ink); padding: 0.5rem 1rem; display: inline-block; min-width: 10rem; }
+.hrflow-live-hint { min-height: 1.5em; margin-top: 0.25rem; }
+.hrflow-live-hint { font-weight: 700; }
+.webform-preview .webform-element { margin-bottom: 0.75rem; }
+.webform-preview .webform-element--title, .webform-preview label { font-weight: 700; display: block; }
+.webform-preview fieldset > legend, .webform-preview details > summary { font-size: 1.25rem; font-weight: 700; border-bottom: 2px solid var(--hrflow-ink); width: 100%; margin-bottom: 0.5rem; }
+.webform-confirmation__message { font-size: 1.15rem; }
+.hrflow-tracking strong { font-size: 1.5rem; letter-spacing: 0.04em; border: 2px dashed var(--hrflow-ink); padding: 0.15rem 0.5rem; }
+.ajax-progress-throbber { display: inline-block; margin-left: 0.5rem; font-size: 0.875rem; }
+.hrflow-wizard-progress { margin-bottom: 2rem; }
+.hrflow-wizard-progress__percentage { margin-top: 0.25rem; }
+.webform-draft-saved-message, .webform-draft-loaded-message { font-style: italic; }
+.form-managed-file .usa-input { padding: 0.5rem; }
+
+/* Step indicator on narrow screens: keep counters visible, hide crowded labels. */
+@media (max-width: 40em) {
+  .hrflow-step-indicator .usa-step-indicator__segment-label { display: none; }
+}
+
+/* Dashboards */
+.hrflow-stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; padding: 0; margin: 0 0 2rem; }
+.hrflow-dashboard section { margin-bottom: 2.5rem; }
+.views-exposed-form { display: flex; flex-wrap: wrap; gap: 0 1.5rem; align-items: flex-end; border: 2px solid var(--hrflow-ink); padding: 0 1rem 1rem; margin-bottom: 1rem; }
+.views-exposed-form .usa-form-group { margin-top: 1rem; }
+.views-exposed-form .form-actions { border-top: 0; margin-top: 1rem; padding-top: 0; }
+.hrflow-table, .usa-table { width: 100%; }
+.usa-table caption { text-align: left; font-weight: 700; margin-bottom: 0.5rem; }
+.usa-table td a { font-weight: 700; }
+
+/* Application detail */
+.hrflow-dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.5rem; margin: 0; }
+.hrflow-dl dt { font-weight: 700; }
+.hrflow-dl dd { margin: 0; }
+@media (max-width: 40em) { .hrflow-dl { grid-template-columns: 1fr; } .hrflow-dl dd { margin-bottom: 0.5rem; } }
+.usa-summary-box { border: 2px solid var(--hrflow-ink); background: var(--hrflow-wash); border-radius: 0; }
+.hrflow-actions { margin: 1.5rem 0; }
+.hrflow-details fieldset, .hrflow-details details { border: 0; padding: 0; margin: 0 0 1.5rem; }
+.hrflow-details legend, .hrflow-details summary, .hrflow-details h3 { font-size: 1.15rem; font-weight: 700; border-bottom: 2px solid var(--hrflow-ink); width: 100%; padding-bottom: 0.25rem; }
+.hrflow-details .webform-element { display: grid; grid-template-columns: minmax(10rem, 30%) 1fr; gap: 1rem; padding: 0.35rem 0; border-bottom: 1px solid #dfe1e2; }
+.hrflow-details .webform-element--title, .hrflow-details .webform-element > label { font-weight: 700; }
+@media (max-width: 40em) { .hrflow-details .webform-element { grid-template-columns: 1fr; gap: 0; } }
+
+/* Home */
+.hrflow-hero { border: 3px solid var(--hrflow-ink); padding: 1.5rem 2rem; margin-bottom: 2rem; background: var(--hrflow-wash); }
+.hrflow-hero__heading { margin-top: 0; font-size: 1.75rem; }
+
+/* API docs */
+.hrflow-endpoint { border-top: 2px solid var(--hrflow-ink); padding-top: 0.5rem; }
+.hrflow-api-docs pre { background: var(--hrflow-ink); color: var(--hrflow-paper); padding: 1rem; overflow-x: auto; font-size: 0.85rem; }
+
+/* Footer */
+.hrflow-footer { border-top: 3px solid var(--hrflow-ink); }
+.hrflow-footer .usa-footer__primary-section { background: var(--hrflow-wash); }
+.hrflow-footer__links { list-style: none; padding: 1rem 0; }
+.hrflow-footer .usa-footer__secondary-section { background: var(--hrflow-ink); color: var(--hrflow-paper); }
+.hrflow-footer .usa-footer__secondary-section p { margin: 0.25rem 0; }
+.hrflow-footer__note { font-size: 0.85rem; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* Windows high contrast / forced colors */
+@media (forced-colors: active) {
+  .hrflow-tag, .hrflow-stat-card, .usa-step-indicator__segment::before { forced-color-adjust: auto; border: 1px solid CanvasText; }
+}
+
+/* Webform "required field" legend uses an empty span; give it the same asterisk as labels. */
+.form-required:empty::after { content: "*"; font-weight: 700; margin-right: 0.25rem; }
+.usa-fieldset + .usa-fieldset, .usa-form-group + .usa-fieldset, .usa-fieldset { margin-top: 1.5rem; }

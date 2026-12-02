@@ -1,0 +1,41 @@
+{#
+  Step indicator. Each segment carries a visually hidden status so the
+  progress is conveyed by text, not by shading alone.
+#}
+{% set heading_level = heading_level|default(2) %}
+{% set current_number = 0 %}
+{% set current_label = '' %}
+{% for step in steps %}
+  {% if step.status == 'current' or step.status == 'rejected' %}
+    {% set current_number = loop.index %}
+    {% set current_label = step.label %}
+  {% endif %}
+{% endfor %}
+<div class="usa-step-indicator usa-step-indicator--counters-sm hrflow-step-indicator" aria-label="{{ label|default('Progress'|t) }}">
+  <ol class="usa-step-indicator__segments">
+    {% for step in steps %}
+      {% set classes = ['usa-step-indicator__segment'] %}
+      {% if step.status == 'complete' %}{% set classes = classes|merge(['usa-step-indicator__segment--complete']) %}{% endif %}
+      {% if step.status == 'current' %}{% set classes = classes|merge(['usa-step-indicator__segment--current']) %}{% endif %}
+      {% if step.status == 'rejected' %}{% set classes = classes|merge(['usa-step-indicator__segment--current', 'hrflow-step--rejected']) %}{% endif %}
+      <li class="{{ classes|join(' ') }}"{% if step.status in ['current', 'rejected'] %} aria-current="step"{% endif %}>
+        <span class="usa-step-indicator__segment-label">{{ step.label }}
+          {%- if step.status == 'complete' %} <span class="usa-sr-only">{{ 'completed'|t }}</span>
+          {%- elseif step.status == 'rejected' %} <span class="hrflow-step__note">({{ 'rejected'|t }})</span>
+          {%- elseif step.status == 'incomplete' %} <span class="usa-sr-only">{{ 'not completed'|t }}</span>
+          {%- endif %}</span>
+      </li>
+    {% endfor %}
+  </ol>
+  {% if show_heading is not same as(false) and current_number > 0 %}
+    <div class="usa-step-indicator__header">
+      <h{{ heading_level }} class="usa-step-indicator__heading">
+        <span class="usa-step-indicator__heading-counter"><span class="usa-sr-only">{{ 'Step'|t }}</span>
+          <span class="usa-step-indicator__current-step">{{ current_number }}</span>
+          <span class="usa-step-indicator__total-steps">{{ 'of'|t }} {{ steps|length }}</span>
+        </span>
+        <span class="usa-step-indicator__heading-text">{{ current_label }}</span>
+      </h{{ heading_level }}>
+    </div>
+  {% endif %}
+</div>

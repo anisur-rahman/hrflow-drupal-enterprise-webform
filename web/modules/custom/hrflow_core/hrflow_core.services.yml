@@ -1,0 +1,19 @@
+services:
+  _defaults:
+    autowire: true
+  hrflow_core.calculator:
+    class: Drupal\hrflow_core\OnboardingCalculator
+  Drupal\hrflow_core\OnboardingCalculator: '@hrflow_core.calculator'
+  hrflow_core.tracking_number:
+    class: Drupal\hrflow_core\TrackingNumberGenerator
+  Drupal\hrflow_core\TrackingNumberGenerator: '@hrflow_core.tracking_number'
+  hrflow_core.department_catalog:
+    class: Drupal\hrflow_core\DepartmentCatalog
+  Drupal\hrflow_core\DepartmentCatalog: '@hrflow_core.department_catalog'
+  hrflow_core.onboarding_validator:
+    class: Drupal\hrflow_core\OnboardingValidator
+  Drupal\hrflow_core\OnboardingValidator: '@hrflow_core.onboarding_validator'
+  hrflow_core.twig_extension:
+    class: Drupal\hrflow_core\Twig\HrflowTwigExtension
+    tags:
+      - { name: twig.extension }

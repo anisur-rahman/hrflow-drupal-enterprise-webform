@@ -1,0 +1,13 @@
+{#
+/**
+ * @file
+ * Approval workflow progress. Variables: steps (label, status), label.
+ */
+#}
+<ol class="hrflow-workflow-progress" aria-label="{{ label|default('Approval progress'|t) }}">
+  {% for step in steps %}
+    <li class="hrflow-workflow-progress__step is-{{ step.status }}"{% if step.status == 'current' %} aria-current="step"{% endif %}>
+      {{ step.label }} <span class="usa-sr-only">({{ step.status }})</span>
+    </li>
+  {% endfor %}
+</ol>

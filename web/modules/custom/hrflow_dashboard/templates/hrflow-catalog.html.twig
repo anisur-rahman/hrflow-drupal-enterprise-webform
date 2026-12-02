@@ -1,0 +1,24 @@
+{#
+/**
+ * @file
+ * Equipment and benefits catalog. Variables: equipment, benefits, threshold,
+ * fsa_max.
+ */
+#}
+<div class="hrflow-catalog usa-prose">
+  <p>{{ 'These prices come from the HRFlow configuration and are the same values the onboarding form uses for its live calculations and approval routing.'|t }}</p>
+  <h2>{{ 'IT equipment (one-time cost)'|t }}</h2>
+  <table class="usa-table usa-table--borderless">
+    <caption class="usa-sr-only">{{ 'Equipment prices'|t }}</caption>
+    <thead><tr><th scope="col">{{ 'Item'|t }}</th><th scope="col">{{ 'Price'|t }}</th></tr></thead>
+    <tbody>{% for i in equipment %}<tr><th scope="row">{{ i.label }}</th><td>{{ i.price }}</td></tr>{% endfor %}</tbody>
+  </table>
+  <p>{{ 'Requests over @threshold require a written business justification and an additional Finance approval.'|t({'@threshold': threshold}) }}</p>
+  <h2>{{ 'Benefits (employee share per month)'|t }}</h2>
+  <table class="usa-table usa-table--borderless">
+    <caption class="usa-sr-only">{{ 'Monthly benefit premiums'|t }}</caption>
+    <thead><tr><th scope="col">{{ 'Plan'|t }}</th><th scope="col">{{ 'Monthly premium'|t }}</th></tr></thead>
+    <tbody>{% for b in benefits %}<tr><th scope="row">{{ b.label }}</th><td>{{ b.price }}</td></tr>{% endfor %}</tbody>
+  </table>
+  <p>{{ 'Flexible spending account contributions of up to @max per year are divided into 12 monthly deductions.'|t({'@max': fsa_max}) }}</p>
+</div>

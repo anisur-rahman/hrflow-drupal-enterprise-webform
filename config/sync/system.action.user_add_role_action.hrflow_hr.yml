@@ -1,0 +1,14 @@
+uuid: b0010a17-d0ad-45d1-8a93-6d6051310a6a
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hrflow_hr
+  module:
+    - user
+id: user_add_role_action.hrflow_hr
+label: 'Add the HR specialist role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: hrflow_hr

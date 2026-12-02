@@ -1,0 +1,7 @@
+{% if title is not empty or required -%}
+  <label{{ attributes.addClass(title_display == 'invisible' ? 'usa-sr-only') }}>{{ title }}
+    {%- if required -%}
+      {{ ' ' }}<abbr title="{{ 'required'|t }}" class="usa-hint usa-hint--required">*</abbr>
+    {%- endif -%}
+  </label>
+{%- endif %}

@@ -1,0 +1,14 @@
+uuid: d8f4f471-605a-49ce-b6a2-5c97ac9535fa
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hrflow_manager
+  module:
+    - user
+id: user_add_role_action.hrflow_manager
+label: 'Add the Hiring manager role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: hrflow_manager

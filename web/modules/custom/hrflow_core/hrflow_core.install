@@ -1,0 +1,23 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for HRFlow Core.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function hrflow_core_install(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  // Let administrators assign a department on the user account form.
+  $display = \Drupal::service('entity_display.repository')->getFormDisplay('user', 'user');
+  $display->setComponent('field_hrflow_department', [
+    'type' => 'options_select',
+    'weight' => 10,
+  ])->save();
+}

@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - hrflow_core
+id: hrflow_equipment
+label: 'HRFlow equipment catalog'
+category: HRFlow
+likert: false
+options: ''

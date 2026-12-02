@@ -1,0 +1,9 @@
+services:
+  _defaults:
+    autowire: true
+  hrflow_api.serializer:
+    class: Drupal\hrflow_api\ApplicationNormalizer
+  Drupal\hrflow_api\ApplicationNormalizer: '@hrflow_api.serializer'
+  hrflow_api.rate_limiter:
+    class: Drupal\hrflow_api\RateLimiter
+  Drupal\hrflow_api\RateLimiter: '@hrflow_api.rate_limiter'

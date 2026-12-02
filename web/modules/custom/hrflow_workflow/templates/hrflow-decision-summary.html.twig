@@ -1,0 +1,13 @@
+{#
+/**
+ * @file
+ * Summary shown above the decision form. Variables: summary, next_stage.
+ */
+#}
+<div class="usa-summary-box hrflow-decision-summary">
+  <div class="usa-summary-box__body">
+    <h2 class="usa-summary-box__heading">{{ summary.applicant_name }} – {{ summary.job_title }}</h2>
+    <p>{{ 'Tracking number'|t }}: <strong>{{ summary.tracking_number }}</strong>. {{ 'Current stage'|t }}: <strong>{{ summary.stage_label }}</strong>.</p>
+    <p>{{ 'If approved, the application moves to'|t }} <strong>{{ next_stage }}</strong>.{% if summary.equipment_total is not null %} {{ 'Equipment total'|t }}: {{ summary.equipment_total }}.{% endif %}</p>
+  </div>
+</div>

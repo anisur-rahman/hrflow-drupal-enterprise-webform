@@ -1,0 +1,28 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Step indicator
+status: stable
+description: 'USWDS step indicator with counters. Used for the 10-step onboarding wizard and the approval workflow.'
+props:
+  type: object
+  required:
+    - steps
+  properties:
+    steps:
+      type: array
+      title: Steps
+      items:
+        type: object
+        properties:
+          label: { type: string }
+          status: { type: string, enum: [complete, current, incomplete, rejected] }
+    label:
+      type: [string, object, 'null']
+      title: 'Accessible name'
+    heading_level:
+      type: integer
+      title: 'Heading level for the current-step heading'
+      minimum: 2
+      maximum: 6
+    show_heading:
+      type: boolean
+      title: 'Show "Step X of Y" heading'

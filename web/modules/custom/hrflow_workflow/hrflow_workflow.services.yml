@@ -1,0 +1,29 @@
+services:
+  _defaults:
+    autowire: true
+  hrflow_workflow.repository:
+    class: Drupal\hrflow_workflow\ApplicationRepository
+  Drupal\hrflow_workflow\ApplicationRepository: '@hrflow_workflow.repository'
+  hrflow_workflow.access:
+    class: Drupal\hrflow_workflow\ApplicationAccess
+  Drupal\hrflow_workflow\ApplicationAccess: '@hrflow_workflow.access'
+  hrflow_workflow.manager:
+    class: Drupal\hrflow_workflow\WorkflowManager
+  Drupal\hrflow_workflow\WorkflowManager: '@hrflow_workflow.manager'
+  hrflow_workflow.application_renderer:
+    class: Drupal\hrflow_workflow\ApplicationRenderer
+    arguments:
+      $elementManager: '@plugin.manager.webform.element'
+  Drupal\hrflow_workflow\ApplicationRenderer: '@hrflow_workflow.application_renderer'
+  hrflow_workflow.param_converter:
+    class: Drupal\hrflow_workflow\ParamConverter\ApplicationConverter
+    tags:
+      - { name: paramconverter }
+  hrflow_workflow.access_check:
+    class: Drupal\hrflow_workflow\Access\ApplicationAccessCheck
+    tags:
+      - { name: access_check, applies_to: _hrflow_application_access }
+  hrflow_workflow.audit_subscriber:
+    class: Drupal\hrflow_workflow\EventSubscriber\WorkflowAuditSubscriber
+    tags:
+      - { name: event_subscriber }

@@ -1,0 +1,8 @@
+name: 'HRFlow Audit'
+type: module
+description: 'Tamper-evident (hash-chained) audit log of security-relevant HRFlow events.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - drupal:user
+  - drupal:views

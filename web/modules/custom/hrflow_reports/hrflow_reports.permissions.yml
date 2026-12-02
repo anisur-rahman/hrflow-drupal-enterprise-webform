@@ -1,0 +1,3 @@
+export hrflow reports:
+  title: 'Use HRFlow reports and CSV export'
+  description: 'Export applications visible to the user as CSV. Field-level restrictions apply.'

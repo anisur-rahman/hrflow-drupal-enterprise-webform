@@ -1,0 +1,14 @@
+uuid: d13409f2-5e5c-4c03-bb52-3a4b17622126
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hrflow_employee
+  module:
+    - user
+id: user_remove_role_action.hrflow_employee
+label: 'Remove the Employee (new hire) role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: hrflow_employee

@@ -1,0 +1,16 @@
+hrflow_security.settings:
+  type: config_object
+  label: 'HRFlow security settings'
+  mapping:
+    restricted_fields:
+      type: sequence
+      label: 'Restricted fields'
+      sequence:
+        type: sequence
+        label: 'Allowed roles'
+        sequence:
+          type: string
+          label: 'Role'
+    content_security_policy:
+      type: string
+      label: 'Content-Security-Policy for front-end pages'

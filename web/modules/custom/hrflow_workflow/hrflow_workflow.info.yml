@@ -1,0 +1,11 @@
+name: 'HRFlow Workflow'
+type: module
+description: 'Persistent multilevel approval workflow (HR, manager, finance, IT), application pages and record-level access control.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - drupal:views
+  - hrflow:hrflow_audit
+  - hrflow:hrflow_core
+  - hrflow:hrflow_security
+  - webform:webform

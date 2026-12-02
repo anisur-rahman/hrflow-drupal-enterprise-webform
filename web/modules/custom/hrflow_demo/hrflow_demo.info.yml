@@ -1,0 +1,7 @@
+name: 'HRFlow Demo Content'
+type: module
+description: 'Drush seeder for synthetic departments, users, resource pages and demonstration applications. Development and demonstration environments only.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - hrflow:hrflow_site

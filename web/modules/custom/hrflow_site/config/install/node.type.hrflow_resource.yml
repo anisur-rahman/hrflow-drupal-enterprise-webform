@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies: {  }
+third_party_settings: {  }
+name: 'HRFlow resource page'
+type: hrflow_resource
+description: 'Guidance pages for applicants and reviewers: help, benefits guide, accessibility statement, privacy notice and policies.'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

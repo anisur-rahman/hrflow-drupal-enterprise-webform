@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<ruleset name="hrflow">
+  <description>Drupal coding standards for HRFlow custom code.</description>
+  <file>web/modules/custom</file>
+  <file>web/themes/custom/hrflow_uswds</file>
+  <arg name="extensions" value="php,module,install,theme,inc,yml"/>
+  <arg name="colors"/>
+  <arg value="sp"/>
+  <exclude-pattern>*/node_modules/*</exclude-pattern>
+  <exclude-pattern>*/assets/*</exclude-pattern>
+  <exclude-pattern>*/css/*</exclude-pattern>
+  <rule ref="Drupal">
+    <!-- Long single-line arrays are used deliberately for readable data tables. -->
+    <exclude name="Drupal.Arrays.Array.LongLineDeclaration"/>
+  </rule>
+  <rule ref="DrupalPractice">
+    <!-- Plugins and .theme files without DI use \Drupal intentionally. -->
+    <exclude name="DrupalPractice.Objects.GlobalDrupal.GlobalDrupal"/>
+    <exclude name="DrupalPractice.Objects.GlobalFunction.GlobalFunction"/>
+  </rule>
+</ruleset>

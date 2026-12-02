@@ -1,0 +1,13 @@
+uuid: 9625f806-bcee-4859-ae05-13bbc16bb418
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: qF4g8bXblgwgXTVx4YImZz1XhnDoshuVzPd3fF577Xk
+name: 'HRFlow resource page'
+type: hrflow_resource
+description: 'Guidance pages for applicants and reviewers: help, benefits guide, accessibility statement, privacy notice and policies.'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

@@ -1,0 +1,67 @@
+hrflow_site.home:
+  title: 'Home'
+  route_name: hrflow_dashboard.home
+  menu_name: main
+  weight: -50
+hrflow_site.onboarding:
+  title: 'Onboarding form'
+  route_name: entity.webform.canonical
+  route_parameters:
+    webform: employee_onboarding
+  menu_name: main
+  weight: -40
+hrflow_site.mine:
+  title: 'My applications'
+  route_name: hrflow_workflow.my_applications
+  menu_name: main
+  weight: -30
+hrflow_site.hr:
+  title: 'HR'
+  route_name: hrflow_dashboard.hr
+  menu_name: main
+  weight: -20
+hrflow_site.manager:
+  title: 'Manager'
+  route_name: hrflow_dashboard.manager
+  menu_name: main
+  weight: -19
+hrflow_site.finance:
+  title: 'Finance'
+  route_name: hrflow_dashboard.finance
+  menu_name: main
+  weight: -18
+hrflow_site.it:
+  title: 'IT'
+  route_name: hrflow_dashboard.it
+  menu_name: main
+  weight: -17
+hrflow_site.reports:
+  title: 'Reports'
+  route_name: hrflow_reports.page
+  menu_name: main
+  weight: -10
+hrflow_site.audit:
+  title: 'Audit log'
+  route_name: view.hrflow_audit_log.page_audit
+  menu_name: main
+  weight: -9
+hrflow_site.track:
+  title: 'Track an application'
+  route_name: hrflow_workflow.track
+  menu_name: footer
+  weight: -20
+hrflow_site.departments:
+  title: 'Departments'
+  route_name: hrflow_dashboard.departments
+  menu_name: footer
+  weight: -19
+hrflow_site.catalog:
+  title: 'Equipment and benefits catalog'
+  route_name: hrflow_dashboard.catalog
+  menu_name: footer
+  weight: -18
+hrflow_site.api:
+  title: 'API documentation'
+  route_name: hrflow_api.docs
+  menu_name: footer
+  weight: -17

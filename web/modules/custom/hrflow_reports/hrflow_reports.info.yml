@@ -1,0 +1,7 @@
+name: 'HRFlow Reports'
+type: module
+description: 'PDF application summaries (dompdf) and field-filtered CSV reporting.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - hrflow:hrflow_workflow

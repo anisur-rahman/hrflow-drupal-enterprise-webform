@@ -1,0 +1,14 @@
+uuid: 463a6646-4b17-4797-bd87-5da355f35596
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hrflow_hr
+  module:
+    - user
+id: user_remove_role_action.hrflow_hr
+label: 'Remove the HR specialist role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: hrflow_hr

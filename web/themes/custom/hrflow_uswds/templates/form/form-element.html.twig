@@ -1,0 +1,24 @@
+{#
+/**
+ * @file
+ * Form element in USWDS order: label, hint, error message, control.
+ */
+#}
+{% set description_id = description.attributes.id ?? null %}
+<div{{ attributes.addClass('js-form-item', 'form-item', 'js-form-type-' ~ type|clean_class, 'form-item-' ~ name|clean_class, disabled == 'disabled' ? 'form-disabled') }}>
+  {% if uswds_type in ['checkbox', 'radio'] %}
+    {{ prefix }}{{ children }}{{ suffix }}
+    {% if label_display in ['after', 'before', 'invisible'] %}{{ label }}{% endif %}
+    {% if description.content %}<div{{ description.attributes }}>{{ description.content }}</div>{% endif %}
+    {% if errors %}<span class="usa-error-message" role="alert">{{ errors }}</span>{% endif %}
+  {% else %}
+    {% if label_display in ['before', 'invisible'] %}{{ label }}{% endif %}
+    {% if description_display in ['before', 'after'] and description.content %}<div{{ description.attributes }}>{{ description.content }}</div>{% endif %}
+    {% if errors %}<span class="usa-error-message" role="alert">{{ errors }}</span>{% endif %}
+    {% if prefix is not empty %}<span class="field-prefix">{{ prefix }}</span>{% endif %}
+    {{ children }}
+    {% if suffix is not empty %}<span class="field-suffix">{{ suffix }}</span>{% endif %}
+    {% if label_display == 'after' %}{{ label }}{% endif %}
+    {% if description_display == 'invisible' and description.content %}<div{{ description.attributes.addClass('usa-sr-only') }}>{{ description.content }}</div>{% endif %}
+  {% endif %}
+</div>

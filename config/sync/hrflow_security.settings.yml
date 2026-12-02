@@ -1,0 +1,84 @@
+_core:
+  default_config_hash: JVQZ-r37pS5yTPTL_v5hf8yIEKbi_pJrsVHA6eT12BE
+restricted_fields:
+  date_of_birth:
+    - hrflow_hr
+  veteran_status:
+    - hrflow_hr
+  work_authorization:
+    - hrflow_hr
+  annual_salary:
+    - hrflow_hr
+    - hrflow_finance
+  personal_email:
+    - hrflow_hr
+    - hrflow_manager
+    - hrflow_it
+  phone:
+    - hrflow_hr
+    - hrflow_manager
+    - hrflow_it
+  mailing_address:
+    - hrflow_hr
+    - hrflow_it
+  emergency_contact_name:
+    - hrflow_hr
+  emergency_contact_relationship:
+    - hrflow_hr
+  emergency_contact_phone:
+    - hrflow_hr
+  highest_education:
+    - hrflow_hr
+    - hrflow_manager
+  education_records:
+    - hrflow_hr
+    - hrflow_manager
+  employment_records:
+    - hrflow_hr
+    - hrflow_manager
+  has_dependents:
+    - hrflow_hr
+    - hrflow_finance
+  dependents:
+    - hrflow_hr
+  medical_plan:
+    - hrflow_hr
+    - hrflow_finance
+  medical_waiver_reason:
+    - hrflow_hr
+  dental_plan:
+    - hrflow_hr
+    - hrflow_finance
+  vision_plan:
+    - hrflow_hr
+    - hrflow_finance
+  life_insurance:
+    - hrflow_hr
+    - hrflow_finance
+  fsa_annual_contribution:
+    - hrflow_hr
+    - hrflow_finance
+  retirement_contribution:
+    - hrflow_hr
+    - hrflow_finance
+  benefits_monthly_total:
+    - hrflow_hr
+    - hrflow_finance
+  accommodation_needed:
+    - hrflow_hr
+    - hrflow_it
+  accommodation_details:
+    - hrflow_hr
+    - hrflow_it
+  resume:
+    - hrflow_hr
+    - hrflow_manager
+  identity_document:
+    - hrflow_hr
+  contractor_agreement:
+    - hrflow_hr
+    - hrflow_finance
+  certifications_upload:
+    - hrflow_hr
+    - hrflow_manager
+content_security_policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"

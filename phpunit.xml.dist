@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HRFlow test configuration. Run from the project root with
+     "ddev exec vendor/bin/phpunit" (all suites) or add "testsuite unit"
+     options for the database-free unit tests only. -->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="web/core/tests/bootstrap.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache"
+         failOnWarning="true"
+         beStrictAboutOutputDuringTests="true">
+  <php>
+    <ini name="error_reporting" value="32767"/>
+    <ini name="memory_limit" value="-1"/>
+    <!-- Kernel tests use a throwaway SQLite database. -->
+    <env name="SIMPLETEST_DB" value="sqlite://localhost//tmp/hrflow-kernel-tests.sqlite" force="false"/>
+    <env name="SIMPLETEST_BASE_URL" value="http://localhost" force="false"/>
+    <env name="SYMFONY_DEPRECATIONS_HELPER" value="disabled"/>
+  </php>
+  <testsuites>
+    <testsuite name="unit">
+      <directory>web/modules/custom/*/tests/src/Unit</directory>
+    </testsuite>
+    <testsuite name="kernel">
+      <directory>web/modules/custom/*/tests/src/Kernel</directory>
+    </testsuite>
+  </testsuites>
+  <source>
+    <include>
+      <directory>web/modules/custom</directory>
+    </include>
+  </source>
+</phpunit>

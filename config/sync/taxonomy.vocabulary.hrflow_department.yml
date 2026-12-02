@@ -1,0 +1,11 @@
+uuid: 456d1843-f470-4882-800b-f2a8c1a5e45e
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: OmkpLuO17QQGqnqUbmTNRf1XIDR81KqQj0ba12Pp10I
+name: Departments
+vid: hrflow_department
+description: 'Organizational departments (top level) and their divisions (children). Drives the dependent department/division dropdowns.'
+weight: 0
+new_revision: false

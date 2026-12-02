@@ -1,0 +1,14 @@
+uuid: a0d2c030-25e2-456c-abbd-58bc337a5064
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hrflow_manager
+  module:
+    - user
+id: user_remove_role_action.hrflow_manager
+label: 'Remove the Hiring manager role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: hrflow_manager

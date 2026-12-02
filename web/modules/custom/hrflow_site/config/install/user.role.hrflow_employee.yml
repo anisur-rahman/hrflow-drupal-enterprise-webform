@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - hrflow_api
+  - hrflow_workflow
+  - node
+  - rest
+id: hrflow_employee
+label: Employee (new hire)
+weight: 3
+is_admin: false
+permissions:
+- access content
+- restful get hrflow_application
+- restful get hrflow_application_collection
+- submit hrflow onboarding
+- view own hrflow applications

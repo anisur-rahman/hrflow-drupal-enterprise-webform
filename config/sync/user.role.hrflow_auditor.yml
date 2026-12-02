@@ -1,0 +1,16 @@
+uuid: 72e41ad5-dbb8-496c-af27-ceb843edf8f4
+langcode: en
+status: true
+dependencies:
+  module:
+    - hrflow_audit
+    - system
+_core:
+  default_config_hash: T4I5brihOReuHsNhsMzdRoD0yGDVH9I8kSQEKR8cc9I
+id: hrflow_auditor
+label: 'Security auditor'
+weight: 8
+is_admin: false
+permissions:
+  - 'access content'
+  - 'view hrflow audit log'

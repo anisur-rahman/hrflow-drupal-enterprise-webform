@@ -1,0 +1,14 @@
+uuid: 60dc6603-19fd-4948-bca1-354549f3fd7b
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hrflow_it
+  module:
+    - user
+id: user_add_role_action.hrflow_it
+label: 'Add the IT specialist role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: hrflow_it

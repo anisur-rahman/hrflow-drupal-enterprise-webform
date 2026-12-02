@@ -1,0 +1,7 @@
+_core:
+  default_config_hash: U9iob1EdEehRBmcbO5r38l6ul7NtGg7QcRYH5-BJYGI
+enabled: true
+stage_roles:
+  hr_review: hrflow_hr
+  finance_review: hrflow_finance
+  it_provisioning: hrflow_it

@@ -1,0 +1,14 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Stat card
+status: stable
+description: 'A key figure with a label, for dashboards.'
+props:
+  type: object
+  required: [label]
+  properties:
+    value:
+      type: [string, number, object, 'null']
+    label:
+      type: [string, object]
+    emphasis:
+      type: [boolean, 'null']

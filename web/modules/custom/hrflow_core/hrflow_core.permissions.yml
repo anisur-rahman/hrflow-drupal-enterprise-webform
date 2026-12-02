@@ -1,0 +1,4 @@
+administer hrflow:
+  title: 'Administer HRFlow settings'
+  description: 'Change benefit rates, equipment prices and workflow thresholds.'
+  restrict access: true

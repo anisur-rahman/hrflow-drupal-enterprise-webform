@@ -1,0 +1,15 @@
+views.filter.hrflow_stage:
+  type: views.filter.in_operator
+  label: 'HRFlow workflow stage'
+
+views.filter.hrflow_term:
+  type: views.filter.in_operator
+  label: 'HRFlow department or division'
+
+views.field.hrflow_stage:
+  type: views_field
+  label: 'HRFlow workflow stage'
+
+views.field.hrflow_term:
+  type: views_field
+  label: 'HRFlow department or division'

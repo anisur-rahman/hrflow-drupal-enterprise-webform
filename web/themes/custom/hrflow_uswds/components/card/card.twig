@@ -1,0 +1,9 @@
+{% set h = heading_level|default(3) %}
+<li class="usa-card tablet:grid-col-6 desktop:grid-col-4 hrflow-card">
+  <div class="usa-card__container">
+    <div class="usa-card__header">
+      <h{{ h }} class="usa-card__heading">{% if url %}<a href="{{ url }}">{{ heading }}</a>{% else %}{{ heading }}{% endif %}</h{{ h }}>
+    </div>
+    {% if text %}<div class="usa-card__body"><p>{{ text }}</p></div>{% endif %}
+  </div>
+</li>

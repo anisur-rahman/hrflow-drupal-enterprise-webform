@@ -1,0 +1,15 @@
+global:
+  version: VERSION
+  css:
+    base:
+      css/uswds-theme.css: { minified: true }
+    theme:
+      css/hrflow.css: {}
+    component:
+      css/print.css: { media: print }
+  js:
+    assets/uswds/js/uswds.min.js: { minified: true }
+    js/hrflow.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

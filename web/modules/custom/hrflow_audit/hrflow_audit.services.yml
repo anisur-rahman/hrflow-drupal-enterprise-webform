@@ -1,0 +1,8 @@
+services:
+  _defaults:
+    autowire: true
+  hrflow_audit.logger:
+    class: Drupal\hrflow_audit\AuditLogger
+    arguments:
+      $lock: '@lock'
+  Drupal\hrflow_audit\AuditLogger: '@hrflow_audit.logger'

@@ -1,0 +1,4 @@
+view hrflow audit log:
+  title: 'View HRFlow audit log'
+  description: 'Read the security audit trail, including user names and IP addresses.'
+  restrict access: true

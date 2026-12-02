@@ -1,0 +1,729 @@
+uuid: 33b563ea-f77a-43f6-accf-7a4fb1846046
+langcode: en
+status: open
+dependencies:
+  enforced:
+    module:
+      - hrflow_workflow
+weight: 0
+open: null
+close: null
+uid: null
+template: false
+archive: false
+id: employee_onboarding
+title: 'Employee onboarding'
+description: 'Ten-step employee onboarding eForm: personal, contact, employment, history, dependents, benefits, equipment, documents, certification, and review.'
+categories:
+  - HRFlow
+elements: |
+  personal:
+    '#type': webform_wizard_page
+    '#title': 'Personal information'
+    personal_intro:
+      '#type': webform_markup
+      '#markup': '<p>Enter your legal name exactly as it appears on your identity documents. Required fields are marked with an asterisk (<abbr title="required">*</abbr>). Your progress is saved automatically as a draft.</p>'
+    legal_first_name:
+      '#type': textfield
+      '#title': 'Legal first name'
+      '#required': true
+      '#maxlength': 50
+      '#autocomplete': given-name
+    middle_name:
+      '#type': textfield
+      '#title': 'Middle name'
+      '#maxlength': 50
+      '#autocomplete': additional-name
+    legal_last_name:
+      '#type': textfield
+      '#title': 'Legal last name'
+      '#required': true
+      '#maxlength': 50
+      '#autocomplete': family-name
+    preferred_name:
+      '#type': textfield
+      '#title': 'Preferred first name'
+      '#description': 'Used for your badge, email display name and directory listing.'
+      '#maxlength': 50
+      '#autocomplete': nickname
+    date_of_birth:
+      '#type': date
+      '#title': 'Date of birth'
+      '#required': true
+      '#date_date_min': '-100 years'
+      '#date_date_max': '-16 years'
+      '#autocomplete': bday
+      '#description': 'Restricted: visible only to you and HR.'
+    employment_category:
+      '#type': radios
+      '#title': 'Employment category'
+      '#required': true
+      '#options':
+        employee: Employee
+        intern: Intern
+        contractor: Contractor
+    contract_company:
+      '#type': textfield
+      '#title': 'Contracting company'
+      '#maxlength': 100
+      '#states':
+        visible:
+          ':input[name="employment_category"]':
+            value: contractor
+        required:
+          ':input[name="employment_category"]':
+            value: contractor
+    work_authorization:
+      '#type': radios
+      '#title': 'Are you legally authorized to work in the United States?'
+      '#required': true
+      '#options':
+        'yes': 'Yes'
+        'no': 'No'
+    veteran_status:
+      '#type': select
+      '#title': 'Veteran status (voluntary)'
+      '#empty_option': '- Select -'
+      '#options':
+        not_veteran: 'I am not a protected veteran'
+        protected_veteran: 'I identify as a protected veteran'
+        decline: 'I choose not to self-identify'
+  contact:
+    '#type': webform_wizard_page
+    '#title': 'Contact information'
+    personal_email:
+      '#type': email
+      '#title': 'Personal email address'
+      '#required': true
+      '#autocomplete': email
+      '#description': 'Status notifications are sent here until your work account is created.'
+    phone:
+      '#type': tel
+      '#title': 'Mobile phone'
+      '#required': true
+      '#autocomplete': tel
+      '#description': '10 digits, for example 202-555-0123.'
+    preferred_contact_method:
+      '#type': radios
+      '#title': 'Preferred contact method'
+      '#required': true
+      '#options':
+        email: Email
+        phone: 'Phone call'
+        text: 'Text message'
+      '#options_display': side_by_side
+    mailing_address:
+      '#type': webform_address
+      '#title': 'Mailing address'
+      '#title_display': before
+      '#address__required': true
+      '#city__required': true
+      '#state_province__required': true
+      '#postal_code__required': true
+      '#postal_code__title': 'ZIP code'
+      '#state_province__title': State
+      '#country__access': false
+    emergency_contact:
+      '#type': fieldset
+      '#title': 'Emergency contact'
+      emergency_contact_name:
+        '#type': textfield
+        '#title': 'Emergency contact full name'
+        '#required': true
+        '#maxlength': 100
+      emergency_contact_relationship:
+        '#type': textfield
+        '#title': 'Relationship to you'
+        '#required': true
+        '#maxlength': 50
+      emergency_contact_phone:
+        '#type': tel
+        '#title': 'Emergency contact phone'
+        '#required': true
+        '#description': '10 digits, for example 202-555-0123.'
+  employment:
+    '#type': webform_wizard_page
+    '#title': 'Employment information'
+    department:
+      '#type': select
+      '#title': Department
+      '#required': true
+      '#empty_option': '- Select department -'
+      '#options': hrflow_departments
+    division:
+      '#type': select
+      '#title': Division
+      '#required': true
+      '#empty_option': '- Select division -'
+      '#options': hrflow_divisions
+    job_title:
+      '#type': textfield
+      '#title': 'Job title'
+      '#required': true
+      '#maxlength': 100
+      '#autocomplete': organization-title
+    employment_status:
+      '#type': radios
+      '#title': 'Employment status'
+      '#required': true
+      '#options':
+        full_time: 'Full time'
+        part_time: 'Part time'
+      '#options_display': side_by_side
+    work_location:
+      '#type': radios
+      '#title': 'Work location'
+      '#required': true
+      '#options':
+        onsite: 'On-site'
+        hybrid: Hybrid
+        remote: Remote
+      '#options_display': side_by_side
+    start_date:
+      '#type': date
+      '#title': 'Start date'
+      '#required': true
+      '#date_date_min': today
+      '#date_date_max': '+1 year'
+    annual_salary:
+      '#type': number
+      '#title': 'Annual salary (USD)'
+      '#description': 'From your offer letter. Restricted: visible only to you, HR and Finance.'
+      '#min': 15000
+      '#max': 500000
+      '#step': 1
+      '#field_prefix': $
+      '#states':
+        invisible:
+          ':input[name="employment_category"]':
+            value: contractor
+        required:
+          ':input[name="employment_category"]':
+            '!value': contractor
+  history:
+    '#type': webform_wizard_page
+    '#title': 'Education and employment history'
+    highest_education:
+      '#type': select
+      '#title': 'Highest level of education completed'
+      '#required': true
+      '#empty_option': '- Select -'
+      '#options':
+        high_school: 'High school diploma or equivalent'
+        associate: 'Associate degree'
+        bachelor: "Bachelor's degree"
+        master: "Master's degree"
+        doctorate: 'Doctorate or professional degree'
+        other: Other
+    education_records:
+      '#type': webform_custom_composite
+      '#title': Education
+      '#title_display': before
+      '#description': 'Add up to 5 schools, starting with the most recent.'
+      '#multiple': 5
+      '#multiple__header': true
+      '#multiple__add_more_input': false
+      '#multiple__add_more_button_label': 'Add another school'
+      '#multiple__sorting': false
+      '#element':
+        institution:
+          '#type': textfield
+          '#title': Institution
+          '#required': true
+        credential:
+          '#type': textfield
+          '#title': 'Degree or credential'
+        field_of_study:
+          '#type': textfield
+          '#title': 'Field of study'
+        graduation_year:
+          '#type': number
+          '#title': 'Graduation year'
+          '#min': 1950
+          '#max': 2035
+    employment_records:
+      '#type': webform_custom_composite
+      '#title': 'Employment history'
+      '#title_display': before
+      '#description': 'Add up to 5 previous employers, starting with the most recent.'
+      '#multiple': 5
+      '#multiple__header': true
+      '#multiple__add_more_input': false
+      '#multiple__add_more_button_label': 'Add another employer'
+      '#multiple__sorting': false
+      '#element':
+        employer:
+          '#type': textfield
+          '#title': Employer
+          '#required': true
+        job_title:
+          '#type': textfield
+          '#title': 'Job title'
+        start_year:
+          '#type': number
+          '#title': 'Start year'
+          '#min': 1950
+          '#max': 2035
+        end_year:
+          '#type': number
+          '#title': 'End year'
+          '#min': 1950
+          '#max': 2035
+  dependents:
+    '#type': webform_wizard_page
+    '#title': Dependents
+    has_dependents:
+      '#type': radios
+      '#title': 'Do you have dependents to enroll in benefits?'
+      '#required': true
+      '#options':
+        'yes': 'Yes'
+        'no': 'No'
+      '#options_display': side_by_side
+    dependents:
+      '#type': webform_custom_composite
+      '#title': 'Dependents'
+      '#title_display': before
+      '#description': 'Add up to 6 dependents. Only one spouse or domestic partner may be listed. Restricted: visible only to you and HR.'
+      '#multiple': 6
+      '#multiple__header': true
+      '#multiple__add_more_input': false
+      '#multiple__add_more_button_label': 'Add another dependent'
+      '#multiple__sorting': false
+      '#states':
+        visible:
+          ':input[name="has_dependents"]':
+            value: 'yes'
+        required:
+          ':input[name="has_dependents"]':
+            value: 'yes'
+      '#element':
+        first_name:
+          '#type': textfield
+          '#title': 'First name'
+          '#required': true
+        last_name:
+          '#type': textfield
+          '#title': 'Last name'
+          '#required': true
+        relationship:
+          '#type': select
+          '#title': Relationship
+          '#required': true
+          '#options':
+            spouse: Spouse
+            domestic_partner: 'Domestic partner'
+            child: Child
+            other: 'Other dependent'
+        date_of_birth:
+          '#type': date
+          '#title': 'Date of birth'
+  benefits:
+    '#type': webform_wizard_page
+    '#title': 'Benefits enrollment'
+    benefits_intro:
+      '#type': webform_markup
+      '#markup': '<p>Premiums shown are the employee share per month and are deducted from pay. See the <a href="/benefits-guide">benefits guide</a> for plan details.</p>'
+    medical_plan:
+      '#type': radios
+      '#title': 'Medical plan'
+      '#required': true
+      '#options': hrflow_medical_plans
+    medical_waiver_reason:
+      '#type': textarea
+      '#title': 'Reason for waiving medical coverage'
+      '#rows': 2
+      '#maxlength': 500
+      '#states':
+        visible:
+          ':input[name="medical_plan"]':
+            value: waive
+        required:
+          ':input[name="medical_plan"]':
+            value: waive
+    dental_plan:
+      '#type': checkbox
+      '#title': 'Enroll in dental coverage'
+    vision_plan:
+      '#type': checkbox
+      '#title': 'Enroll in vision coverage'
+    life_insurance:
+      '#type': radios
+      '#title': 'Life insurance'
+      '#required': true
+      '#default_value': basic
+      '#options':
+        basic: 'Basic life insurance (1x salary, no cost)'
+        supplemental: 'Supplemental life insurance'
+    fsa_annual_contribution:
+      '#type': number
+      '#title': 'Flexible spending account (FSA) annual contribution'
+      '#description': 'Optional. Up to $3,300 per year, deducted in 12 equal monthly amounts.'
+      '#min': 0
+      '#max': 3300
+      '#step': 50
+      '#field_prefix': $
+    retirement_contribution:
+      '#type': number
+      '#title': '401(k) contribution (% of salary)'
+      '#required': true
+      '#default_value': 5
+      '#min': 0
+      '#max': 15
+      '#step': 1
+      '#field_suffix': '%'
+    benefits_estimate:
+      '#type': webform_computed_twig
+      '#title': 'Estimated monthly premium'
+      '#mode': text
+      '#template': '{# Recalculate on: data.medical_plan data.dental_plan data.vision_plan data.life_insurance data.fsa_annual_contribution #}{{ hrflow_money(hrflow_benefits_total(data)) }}'
+      '#ajax': true
+      '#whitespace': trim
+      '#description': 'Calculated on the server as you make selections.'
+  equipment:
+    '#type': webform_wizard_page
+    '#title': 'IT equipment requests'
+    equipment_items:
+      '#type': checkboxes
+      '#title': 'Equipment'
+      '#options': hrflow_equipment
+    monitor_count:
+      '#type': number
+      '#title': 'Number of external monitors ($350 each)'
+      '#default_value': 0
+      '#min': 0
+      '#max': 2
+      '#step': 1
+    home_office_kit:
+      '#type': checkbox
+      '#title': 'Home office kit: desk lamp, keyboard, mouse and cable kit ($300)'
+      '#states':
+        visible:
+          ':input[name="work_location"]':
+            value: remote
+    software_access:
+      '#type': checkboxes
+      '#title': 'Software and system access'
+      '#options':
+        email_calendar: 'Email and calendar'
+        vpn: 'VPN remote access'
+        source_control: 'Source code repositories'
+        erp: 'Finance ERP'
+        crm: 'Customer relationship management'
+        hris: 'HR information system'
+      '#default_value':
+        - email_calendar
+    equipment_estimate:
+      '#type': webform_computed_twig
+      '#title': 'Estimated one-time equipment cost'
+      '#mode': text
+      '#template': '{# Recalculate on: data.equipment_items data.monitor_count data.home_office_kit #}{{ hrflow_money(hrflow_equipment_total(data)) }}'
+      '#ajax': true
+      '#whitespace': trim
+      '#description': 'Requests over $2,000 need a business justification and Finance approval.'
+    equipment_justification:
+      '#type': textarea
+      '#title': 'Business justification'
+      '#description': 'Required when the estimated cost is over $2,000 (minimum 20 characters).'
+      '#rows': 3
+      '#maxlength': 1000
+    accommodation_needed:
+      '#type': radios
+      '#title': 'Do you need assistive technology or a workplace accommodation?'
+      '#required': true
+      '#options':
+        'yes': 'Yes'
+        'no': 'No'
+      '#options_display': side_by_side
+    accommodation_details:
+      '#type': textarea
+      '#title': 'Accommodation details'
+      '#description': 'For example: screen reader, screen magnification, captioning, sit-stand desk. Restricted: visible only to you, HR and IT.'
+      '#rows': 3
+      '#maxlength': 1000
+      '#states':
+        visible:
+          ':input[name="accommodation_needed"]':
+            value: 'yes'
+        required:
+          ':input[name="accommodation_needed"]':
+            value: 'yes'
+  documents:
+    '#type': webform_wizard_page
+    '#title': 'Document uploads'
+    documents_intro:
+      '#type': webform_markup
+      '#markup': '<p>Files are stored in private storage that is not reachable from the web and are only released to authorized reviewers through an access-checked, audited download. Accepted formats are listed under each field; maximum 5 MB per file.</p>'
+    resume:
+      '#type': managed_file
+      '#title': 'Résumé'
+      '#required': true
+      '#uri_scheme': private
+      '#file_extensions': 'pdf docx'
+      '#max_filesize': 5
+      '#sanitize': true
+    identity_document:
+      '#type': managed_file
+      '#title': 'Identity document'
+      '#description': 'Scan of a government-issued photo ID (demonstration: upload a synthetic sample, never a real ID).'
+      '#required': true
+      '#uri_scheme': private
+      '#file_extensions': 'pdf png jpg jpeg'
+      '#max_filesize': 5
+      '#sanitize': true
+    contractor_agreement:
+      '#type': managed_file
+      '#title': 'Signed contractor agreement'
+      '#uri_scheme': private
+      '#file_extensions': pdf
+      '#max_filesize': 5
+      '#sanitize': true
+      '#states':
+        visible:
+          ':input[name="employment_category"]':
+            value: contractor
+        required:
+          ':input[name="employment_category"]':
+            value: contractor
+    certifications_upload:
+      '#type': managed_file
+      '#title': 'Professional certifications (optional)'
+      '#multiple': 3
+      '#uri_scheme': private
+      '#file_extensions': pdf
+      '#max_filesize': 5
+      '#sanitize': true
+  certification:
+    '#type': webform_wizard_page
+    '#title': 'Certification and electronic acknowledgment'
+    acknowledgments:
+      '#type': fieldset
+      '#title': 'Policy acknowledgments'
+      ack_code_of_conduct:
+        '#type': checkbox
+        '#title': 'I have read and agree to follow the Code of Conduct.'
+        '#required': true
+      ack_it_security:
+        '#type': checkbox
+        '#title': 'I have read and agree to the IT Acceptable Use and Security Policy.'
+        '#required': true
+      ack_privacy:
+        '#type': checkbox
+        '#title': 'I acknowledge the Privacy Notice describing how my information is used.'
+        '#required': true
+    certify_accurate:
+      '#type': checkbox
+      '#title': 'I certify that the information in this application is true and complete to the best of my knowledge.'
+      '#required': true
+    electronic_signature:
+      '#type': textfield
+      '#title': 'Electronic signature'
+      '#description': 'Type your legal first and last name exactly as entered on the Personal information step. Typing your name has the same legal effect as a handwritten signature.'
+      '#required': true
+      '#maxlength': 101
+      '#autocomplete': 'off'
+    tracking_number:
+      '#type': value
+      '#title': 'Tracking number'
+    signed_at:
+      '#type': value
+      '#title': 'Signed at'
+    benefits_monthly_total:
+      '#type': value
+      '#title': 'Monthly benefits premium (USD)'
+    equipment_total:
+      '#type': value
+      '#title': 'One-time equipment cost (USD)'
+  actions:
+    '#type': webform_actions
+    '#title': 'Form buttons'
+    '#submit__label': 'Submit application'
+    '#draft__label': 'Save draft'
+    '#wizard_prev__label': Back
+    '#wizard_next__label': 'Save and continue'
+    '#preview_prev__label': 'Back'
+    '#preview_next__label': 'Review and submit'
+css: ''
+javascript: ''
+settings:
+  page: true
+  page_submit_path: /onboarding
+  page_confirm_path: /onboarding/confirmation
+  form_title: source_entity_webform
+  form_submit_once: true
+  form_open_message: ''
+  form_close_message: ''
+  form_exception_message: ''
+  form_previous_submissions: false
+  form_confidential: false
+  form_disable_remote_addr: false
+  form_convert_anonymous: false
+  form_prepopulate: false
+  form_prepopulate_source_entity: false
+  form_disable_autocomplete: false
+  form_novalidate: false
+  form_disable_inline_errors: false
+  form_required: true
+  form_autofocus: false
+  form_details_toggle: false
+  form_reset: false
+  form_access_denied: login
+  form_access_denied_title: ''
+  form_access_denied_message: 'Please sign in with your employee account to complete onboarding.'
+  form_access_denied_attributes: {  }
+  form_file_limit: '25 MB'
+  form_attributes: {  }
+  form_method: ''
+  form_action: ''
+  share: false
+  submission_label: '[webform_submission:values:tracking_number]'
+  submission_exception_message: ''
+  submission_locked_message: ''
+  submission_log: true
+  submission_excluded_elements: {  }
+  submission_views: {  }
+  submission_user_columns: {  }
+  submission_access_denied: default
+  wizard_progress_bar: true
+  wizard_progress_pages: true
+  wizard_progress_percentage: true
+  wizard_progress_link: false
+  wizard_progress_states: false
+  wizard_preview_link: false
+  wizard_confirmation: false
+  wizard_confirmation_label: ''
+  wizard_auto_forward: true
+  wizard_auto_forward_hide_next_button: false
+  wizard_keyboard: true
+  wizard_track: name
+  wizard_prev_button_label: Back
+  wizard_next_button_label: 'Save and continue'
+  wizard_toggle: false
+  wizard_page_type: container
+  wizard_page_title_tag: h2
+  preview: 2
+  preview_label: 'Review and submit'
+  preview_title: 'Review and submit'
+  preview_message: 'Review every section below. Use Back to make changes. Your application is not submitted until you select Submit application.'
+  preview_attributes: {  }
+  preview_excluded_elements:
+    tracking_number: tracking_number
+    signed_at: signed_at
+    benefits_monthly_total: benefits_monthly_total
+    equipment_total: equipment_total
+  preview_exclude_empty: true
+  preview_exclude_empty_checkbox: false
+  draft: authenticated
+  draft_multiple: false
+  draft_auto_save: true
+  draft_saved_message: 'Your draft has been saved. You can return to this form at any time to continue where you left off.'
+  draft_loaded_message: 'Welcome back. Your saved draft has been loaded.'
+  draft_pending_single_message: ''
+  draft_pending_multiple_message: ''
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_title: 'Application submitted'
+  confirmation_message: '<p>Thank you. Your onboarding application has been submitted for HR review.</p><p class="hrflow-tracking">Your tracking number is <strong>[webform_submission:values:tracking_number]</strong>.</p><p>Keep this number for your records. A confirmation email has been sent to your personal email address. You can follow the approval progress on <a href="/hrflow/my-applications">My applications</a>.</p>'
+  confirmation_attributes: {  }
+  confirmation_back: true
+  confirmation_back_label: 'Return to home'
+  confirmation_back_attributes: {  }
+  confirmation_exclude_query: true
+  confirmation_exclude_token: false
+  confirmation_update: false
+  limit_total: null
+  limit_total_interval: null
+  limit_total_message: ''
+  limit_total_unique: false
+  limit_user: null
+  limit_user_interval: null
+  limit_user_message: ''
+  limit_user_unique: false
+  entity_limit_total: null
+  entity_limit_total_interval: null
+  entity_limit_user: null
+  entity_limit_user_interval: null
+  purge: none
+  purge_days: null
+  results_disabled: false
+  results_disabled_ignore: false
+  results_customize: false
+  token_view: false
+  token_update: false
+  token_delete: false
+  serial_disabled: false
+access:
+  create:
+    roles:
+      - administrator
+    users: {  }
+    permissions:
+      - 'submit hrflow onboarding'
+  view_any:
+    roles:
+      - administrator
+    users: {  }
+    permissions: {  }
+  update_any:
+    roles:
+      - administrator
+    users: {  }
+    permissions: {  }
+  delete_any:
+    roles:
+      - administrator
+    users: {  }
+    permissions: {  }
+  purge_any:
+    roles:
+      - administrator
+    users: {  }
+    permissions: {  }
+  view_own:
+    roles: {  }
+    users: {  }
+    permissions:
+      - 'view own hrflow applications'
+  update_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  delete_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  administer:
+    roles:
+      - administrator
+    users: {  }
+    permissions: {  }
+  test:
+    roles:
+      - administrator
+    users: {  }
+    permissions: {  }
+  configuration:
+    roles:
+      - administrator
+    users: {  }
+    permissions: {  }
+handlers:
+  hrflow_onboarding:
+    id: hrflow_onboarding
+    handler_id: hrflow_onboarding
+    label: 'HRFlow onboarding rules'
+    notes: 'Server-side validation, calculations and tracking number.'
+    status: true
+    conditions: {  }
+    weight: 0
+    settings: {  }
+  hrflow_workflow:
+    id: hrflow_workflow
+    handler_id: hrflow_workflow
+    label: 'HRFlow approval workflow'
+    notes: 'Creates the application record and starts multilevel approval.'
+    status: true
+    conditions: {  }
+    weight: 10
+    settings: {  }
+variants: {  }

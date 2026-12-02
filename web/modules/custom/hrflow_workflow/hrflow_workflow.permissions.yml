@@ -1,0 +1,19 @@
+submit hrflow onboarding:
+  title: 'Submit onboarding applications'
+view own hrflow applications:
+  title: 'View own onboarding applications'
+view department hrflow applications:
+  title: 'View applications in own department'
+  description: 'Managers: applications whose department matches the department on their user account.'
+view any hrflow application:
+  title: 'View any onboarding application'
+  description: 'Field-level restrictions still apply.'
+  restrict access: true
+decide hrflow hr review:
+  title: 'Approve or reject at the HR review stage'
+decide hrflow manager review:
+  title: 'Approve or reject at the manager review stage (own department only)'
+decide hrflow finance review:
+  title: 'Approve or reject at the finance review stage'
+decide hrflow it provisioning:
+  title: 'Complete IT provisioning'

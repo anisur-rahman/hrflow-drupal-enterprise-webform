@@ -1,0 +1,17 @@
+<div class="hrflow-home">
+  <section class="hrflow-hero" aria-labelledby="hrflow-hero-heading">
+    <h2 id="hrflow-hero-heading" class="hrflow-hero__heading">{{ 'Employee onboarding, from offer to first day'|t }}</h2>
+    <p class="usa-intro">{{ 'Submit your onboarding information once. HR, your manager, Finance and IT review it in order, and you can follow every step.'|t }}</p>
+    {% if not authenticated %}
+      <p><a class="usa-button usa-button--big" href="{{ login_url }}">{{ 'Sign in to start'|t }}</a></p>
+    {% endif %}
+  </section>
+  {% if cards %}
+    <h2>{{ authenticated ? 'Your tasks'|t : 'Information'|t }}</h2>
+    <ul class="usa-card-group">
+      {% for card in cards %}
+        {{ include('hrflow_uswds:card', {heading: card.title|render|striptags, url: card.url|render, text: card.text|render|striptags}, with_context = false) }}
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>

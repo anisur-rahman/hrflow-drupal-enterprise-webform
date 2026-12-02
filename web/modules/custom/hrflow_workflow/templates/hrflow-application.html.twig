@@ -1,0 +1,84 @@
+{#
+/**
+ * @file
+ * Application detail page.
+ *
+ * Variables: summary, progress, decisions, actions, documents, details,
+ * is_owner.
+ */
+#}
+<div class="hrflow-application">
+  <section class="usa-summary-box" aria-labelledby="hrflow-summary-heading">
+    <div class="usa-summary-box__body">
+      <h2 class="usa-summary-box__heading" id="hrflow-summary-heading">{{ 'Summary'|t }}</h2>
+      <dl class="hrflow-dl">
+        <dt>{{ 'Tracking number'|t }}</dt><dd><strong>{{ summary.tracking_number }}</strong></dd>
+        <dt>{{ 'Status'|t }}</dt><dd>{{ {'#theme': 'hrflow_status_tag', '#stage': summary.stage, '#label': summary.stage_label} }}</dd>
+        <dt>{{ 'Applicant'|t }}</dt><dd>{{ summary.applicant_name }}</dd>
+        <dt>{{ 'Position'|t }}</dt><dd>{{ summary.job_title }}</dd>
+        <dt>{{ 'Department'|t }}</dt><dd>{{ summary.department }}{% if summary.division %} – {{ summary.division }}{% endif %}</dd>
+        <dt>{{ 'Start date'|t }}</dt><dd>{{ summary.start_date }}</dd>
+        <dt>{{ 'Submitted'|t }}</dt><dd>{{ summary.submitted|format_date('medium') }}</dd>
+        {% if summary.equipment_total is not null %}<dt>{{ 'Equipment (one-time)'|t }}</dt><dd>{{ summary.equipment_total }}{% if summary.requires_finance %} <span class="usa-tag">{{ 'Finance approval'|t }}</span>{% endif %}</dd>{% endif %}
+        {% if summary.benefits_monthly_total is not null %}<dt>{{ 'Benefits (monthly)'|t }}</dt><dd>{{ summary.benefits_monthly_total }}</dd>{% endif %}
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="hrflow-progress-heading">
+    <h2 id="hrflow-progress-heading">{{ 'Approval progress'|t }}</h2>
+    {{ {'#theme': 'hrflow_workflow_progress', '#steps': progress} }}
+  </section>
+
+  {% if actions %}
+    <ul class="usa-button-group hrflow-actions">
+      {% for action in actions %}
+        <li class="usa-button-group__item"><a class="usa-button{{ action.primary ? '' : ' usa-button--outline' }}" href="{{ action.url }}">{{ action.title }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <section aria-labelledby="hrflow-history-heading">
+    <h2 id="hrflow-history-heading">{{ 'Decision history'|t }}</h2>
+    {% if decisions %}
+      <table class="usa-table usa-table--borderless usa-table--stacked hrflow-table">
+        <caption class="usa-sr-only">{{ 'Workflow decisions, oldest first'|t }}</caption>
+        <thead><tr><th scope="col">{{ 'When'|t }}</th><th scope="col">{{ 'Stage'|t }}</th><th scope="col">{{ 'Decision'|t }}</th><th scope="col">{{ 'Reviewer'|t }}</th><th scope="col">{{ 'Comment'|t }}</th></tr></thead>
+        <tbody>
+          {% for d in decisions %}
+            <tr>
+              <td data-label="{{ 'When'|t }}">{{ d.created|format_date('short') }}</td>
+              <td data-label="{{ 'Stage'|t }}">{{ d.stage }}</td>
+              <td data-label="{{ 'Decision'|t }}"><strong>{{ d.decision == 'approve' ? 'Approved'|t : 'Rejected'|t }}</strong> → {{ d.to_stage }}</td>
+              <td data-label="{{ 'Reviewer'|t }}">{{ d.reviewer }}</td>
+              <td data-label="{{ 'Comment'|t }}">{{ d.comment }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>{{ 'No decisions yet. The application is waiting for HR review.'|t }}</p>
+    {% endif %}
+  </section>
+
+  <section aria-labelledby="hrflow-docs-heading">
+    <h2 id="hrflow-docs-heading">{{ 'Documents'|t }}</h2>
+    {% if documents %}
+      <ul class="usa-list">
+        {% for doc in documents %}
+          <li><a href="{{ doc.url }}">{{ doc.label }}: {{ doc.filename }}</a> <span class="usa-hint">({{ (doc.size / 1024)|round(1) }} KB)</span></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>{{ 'No documents you are allowed to view.'|t }}</p>
+    {% endif %}
+  </section>
+
+  <section aria-labelledby="hrflow-details-heading" class="hrflow-details">
+    <h2 id="hrflow-details-heading">{{ 'Application details'|t }}</h2>
+    {% if not is_owner %}
+      <p class="usa-hint">{{ 'Fields you are not authorized to see are omitted.'|t }}</p>
+    {% endif %}
+    {{ details }}
+  </section>
+</div>

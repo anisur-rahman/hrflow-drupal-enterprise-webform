@@ -1,0 +1,22 @@
+uuid: efc164f1-f636-41ca-b73d-916cd9ae2442
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - hrflow_uswds
+_core:
+  default_config_hash: 1agcSooQTFaIF-UKoRIPk0UAYhJZjQrnbajdsb48Psk
+id: hrflow_uswds_breadcrumbs
+theme: hrflow_uswds
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

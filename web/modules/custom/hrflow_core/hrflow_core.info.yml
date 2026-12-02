@@ -1,0 +1,10 @@
+name: 'HRFlow Core'
+type: module
+description: 'Calculations, tracking numbers, department catalog and server-side validation for HRFlow onboarding eForms.'
+package: HRFlow
+core_version_requirement: ^11
+configure: hrflow_core.settings
+dependencies:
+  - drupal:taxonomy
+  - drupal:user
+  - webform:webform

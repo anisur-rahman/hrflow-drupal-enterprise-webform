@@ -1,0 +1,20 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Alert
+status: stable
+description: 'USWDS alert. Errors use role="alert"; others use role="status".'
+props:
+  type: object
+  properties:
+    type:
+      type: string
+      enum: [info, success, warning, error]
+    heading:
+      type: [string, 'null']
+    slim:
+      type: boolean
+    messages:
+      type: [array, object, 'null']
+      title: 'Messages (used by the status-messages template)'
+slots:
+  body:
+    title: Body

@@ -1,0 +1,14 @@
+uuid: 52cf8c40-03e1-4297-9086-5b493a0522c6
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hrflow_admin
+  module:
+    - user
+id: user_add_role_action.hrflow_admin
+label: 'Add the HRFlow administrator role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: hrflow_admin

@@ -1,0 +1,5 @@
+# Applications whose one-time equipment total is strictly greater than this
+# amount (USD) require a Finance approval after the manager.
+finance_threshold: 2000
+# Minimum characters for a rejection reason.
+rejection_comment_min_length: 10

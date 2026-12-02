@@ -1,0 +1,16 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Card
+status: stable
+description: 'USWDS card whose heading is a link to a task.'
+props:
+  type: object
+  required: [heading]
+  properties:
+    heading:
+      type: string
+    url:
+      type: [string, 'null']
+    text:
+      type: [string, 'null']
+    heading_level:
+      type: integer

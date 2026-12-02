@@ -1,0 +1,402 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - hrflow_audit
+  - user
+  enforced:
+    module:
+    - hrflow_audit
+id: hrflow_audit_log
+label: HRFlow audit log
+module: views
+description: Hash-chained security audit trail.
+tag: HRFlow
+base_table: hrflow_audit_log
+base_field: id
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: Audit log
+      fields:
+        created:
+          id: created
+          table: hrflow_audit_log
+          field: created
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: date
+          label: Time (UTC)
+          exclude: false
+          element_label_colon: false
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          date_format: custom
+          custom_date_format: Y-m-d H:i:s
+          timezone: UTC
+        username:
+          id: username
+          table: hrflow_audit_log
+          field: username
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: standard
+          label: User
+          exclude: false
+          element_label_colon: false
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+        ip:
+          id: ip
+          table: hrflow_audit_log
+          field: ip
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: standard
+          label: IP address
+          exclude: false
+          element_label_colon: false
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+        action:
+          id: action
+          table: hrflow_audit_log
+          field: action
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: standard
+          label: Action
+          exclude: false
+          element_label_colon: false
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+        tracking_number:
+          id: tracking_number
+          table: hrflow_audit_log
+          field: tracking_number
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: standard
+          label: Tracking number
+          exclude: false
+          element_label_colon: false
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+        message:
+          id: message
+          table: hrflow_audit_log
+          field: message
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: standard
+          label: Message
+          exclude: false
+          element_label_colon: false
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+        id:
+          id: id
+          table: hrflow_audit_log
+          field: id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: numeric
+          label: Event
+          exclude: false
+          element_label_colon: false
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          set_precision: false
+          precision: 0
+          decimal: .
+          separator: ''
+          format_plural: false
+          prefix: '#'
+          suffix: ''
+      pager:
+        type: full
+        options:
+          offset: 0
+          items_per_page: 50
+          total_pages: null
+          id: 0
+          tags:
+            next: Next ›
+            previous: ‹ Previous
+            first: « First
+            last: Last »
+          expose:
+            items_per_page: false
+            items_per_page_label: Items per page
+            items_per_page_options: 5, 10, 25, 50
+            items_per_page_options_all: false
+            items_per_page_options_all_label: '- All -'
+            offset: false
+            offset_label: Offset
+          quantity: 9
+      exposed_form:
+        type: basic
+        options:
+          submit_button: Filter
+          reset_button: true
+          reset_button_label: Reset
+          exposed_sorts_label: Sort by
+          expose_sort_order: false
+          sort_asc_label: Asc
+          sort_desc_label: Desc
+      access:
+        type: perm
+        options:
+          perm: view hrflow audit log
+      cache:
+        type: none
+        options: {}
+      empty:
+        area_text_custom:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text_custom
+          empty: true
+          content: No audit events match.
+          tokenize: false
+      sorts:
+        id:
+          id: id
+          table: hrflow_audit_log
+          field: id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: standard
+          order: DESC
+          expose:
+            label: ''
+            field_identifier: ''
+          exposed: false
+      arguments: {}
+      filters:
+        action:
+          id: action
+          table: hrflow_audit_log
+          field: action
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: string
+          operator: contains
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: action_op
+            label: Action contains
+            description: ''
+            use_operator: false
+            operator: action_op
+            operator_limit_selection: false
+            operator_list: []
+            identifier: action
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+            placeholder: ''
+          is_grouped: false
+        username:
+          id: username
+          table: hrflow_audit_log
+          field: username
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: string
+          operator: contains
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: username_op
+            label: User name contains
+            description: ''
+            use_operator: false
+            operator: username_op
+            operator_limit_selection: false
+            operator_list: []
+            identifier: user
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+            placeholder: ''
+          is_grouped: false
+        tracking_number:
+          id: tracking_number
+          table: hrflow_audit_log
+          field: tracking_number
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: string
+          operator: contains
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: tracking_number_op
+            label: Tracking number contains
+            description: ''
+            use_operator: false
+            operator: tracking_number_op
+            operator_limit_selection: false
+            operator_list: []
+            identifier: tracking
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+            placeholder: ''
+          is_grouped: false
+      filter_groups:
+        operator: AND
+        groups:
+          1: AND
+      style:
+        type: table
+        options:
+          grouping: []
+          row_class: ''
+          default_row_class: true
+          columns:
+            created: created
+            username: username
+            ip: ip
+            action: action
+            tracking_number: tracking_number
+            message: message
+            id: id
+          default: '-1'
+          info:
+            created:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            username:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            ip:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            action:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            tracking_number:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            message:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            id:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+          override: true
+          sticky: false
+          summary: ''
+          caption: Security audit events, newest first
+          description: ''
+          empty_table: false
+          class: usa-table usa-table--borderless usa-table--stacked hrflow-table
+      row:
+        type: fields
+        options: {}
+      query:
+        type: views_query
+        options:
+          query_comment: ''
+          disable_sql_rewrite: false
+          distinct: false
+          replica: false
+          query_tags: []
+      relationships: {}
+      header: {}
+      footer: {}
+      display_extenders: {}
+      use_ajax: false
+      group_by: false
+      show_admin_links: false
+    cache_metadata:
+      max-age: 0
+      contexts:
+      - languages:language_interface
+      - url.query_args
+      - user
+      tags: []
+  page_audit:
+    id: page_audit
+    display_title: Audit log page
+    display_plugin: page
+    position: 1
+    display_options:
+      display_extenders: {}
+      path: hrflow/audit
+    cache_metadata:
+      max-age: 0
+      contexts:
+      - languages:language_interface
+      - url.query_args
+      - user
+      tags: []

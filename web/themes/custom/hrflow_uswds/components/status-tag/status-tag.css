@@ -1,0 +1,4 @@
+.hrflow-tag { display: inline-block; border: 2px solid #1b1b1b; background: #fff; color: #1b1b1b; font-size: 0.75rem; letter-spacing: 0.02em; white-space: nowrap; }
+.hrflow-tag--completed { background: #1b1b1b; color: #fff; }
+.hrflow-tag--rejected { border-style: double; border-width: 4px; text-decoration: line-through; text-decoration-thickness: 2px; }
+.hrflow-tag--hr-review, .hrflow-tag--manager-review, .hrflow-tag--finance-review, .hrflow-tag--it-provisioning { border-style: dashed; }

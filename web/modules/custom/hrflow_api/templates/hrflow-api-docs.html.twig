@@ -1,0 +1,39 @@
+{#
+/**
+ * @file
+ * API documentation. Variables: endpoints, description, base_url.
+ */
+#}
+<div class="usa-prose hrflow-api-docs">
+  <p class="usa-intro">{{ description|nl2br }}</p>
+  <p><a class="usa-button usa-button--outline" href="{{ path('hrflow_api.openapi') }}">{{ 'Download OpenAPI 3 specification (JSON)'|t }}</a></p>
+
+  <h2>{{ 'Authentication'|t }}</h2>
+  <ul>
+    <li>{{ 'HTTP Basic authentication over HTTPS for system-to-system integrations (use a dedicated service account with the least privileged role).'|t }}</li>
+    <li>{{ 'Drupal session cookie for browser clients. State-changing requests must include an X-CSRF-Token header obtained from /session/token.'|t }}</li>
+  </ul>
+  <p>{{ 'Always add ?_format=json to the URL.'|t }}</p>
+
+  <h2>{{ 'Endpoints'|t }}</h2>
+  {% for e in endpoints %}
+    <section class="hrflow-endpoint">
+      <h3><span class="usa-tag">{{ e.method }}</span> <code>{{ e.path }}</code></h3>
+      <p>{{ e.summary }}</p>
+      {% if e.description %}<p>{{ e.description }}</p>{% endif %}
+      <table class="usa-table usa-table--borderless usa-table--compact">
+        <caption>{{ 'Responses'|t }}</caption>
+        <thead><tr><th scope="col">{{ 'Status'|t }}</th><th scope="col">{{ 'Meaning'|t }}</th></tr></thead>
+        <tbody>{% for r in e.responses %}<tr><td>{{ r.code }}</td><td>{{ r.description }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </section>
+  {% endfor %}
+
+  <h2>{{ 'Example'|t }}</h2>
+  <pre><code>curl -u hrflow_api_client:PASSWORD \
+  "{{ base_url }}/api/hrflow/v1/applications?_format=json&amp;stage=hr_review"
+
+curl -u demo_hr:PASSWORD -X POST -H "Content-Type: application/json" \
+  -d '{"decision":"approve"}' \
+  "{{ base_url }}/api/hrflow/v1/applications/HRF-2026-XXXXXX-X/decisions?_format=json"</code></pre>
+</div>

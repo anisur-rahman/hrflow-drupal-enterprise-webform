@@ -1,0 +1,127 @@
+openapi: 3.0.3
+info:
+  title: HRFlow Enterprise eForms API
+  version: 1.0.0
+  description: |
+    Read onboarding applications and record workflow decisions. Every response
+    applies the same record-level (who may see which application) and
+    field-level (which fields) policy as the web interface. Applications the
+    caller may not view return 404, never 403, so tracking numbers cannot be
+    enumerated. Rate limit: 120 requests per minute per user (HTTP 429).
+servers:
+  - url: /
+security:
+  - basicAuth: []
+  - cookieAuth: []
+paths:
+  /api/hrflow/v1/applications:
+    get:
+      summary: List applications visible to the caller
+      parameters:
+        - { name: _format, in: query, required: true, schema: { type: string, enum: [json] } }
+        - { name: stage, in: query, schema: { type: string, enum: [hr_review, manager_review, finance_review, it_provisioning, completed, rejected] } }
+        - { name: department, in: query, schema: { type: integer }, description: Department term ID }
+        - { name: page, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+        - { name: per_page, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 25 } }
+      responses:
+        '200':
+          description: Page of application summaries
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total: { type: integer }
+                  page: { type: integer }
+                  per_page: { type: integer }
+                  items: { type: array, items: { $ref: '#/components/schemas/ApplicationSummary' } }
+        '400': { description: 'Invalid filter' }
+        '401': { description: 'Not authenticated' }
+        '403': { description: 'Missing "restful get hrflow_application_collection" permission' }
+        '429': { description: 'Rate limit exceeded' }
+  /api/hrflow/v1/applications/{tracking_number}:
+    get:
+      summary: Get one application with field-filtered data
+      parameters:
+        - { name: tracking_number, in: path, required: true, schema: { type: string, example: HRF-2026-7KQ2MX-4 } }
+        - { name: _format, in: query, required: true, schema: { type: string, enum: [json] } }
+      responses:
+        '200':
+          description: Application
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Application' }
+        '404': { description: 'Not found or not visible to the caller' }
+        '429': { description: 'Rate limit exceeded' }
+  /api/hrflow/v1/applications/{tracking_number}/decisions:
+    post:
+      summary: Approve or reject at the application's current stage
+      description: Cookie-authenticated callers must also send an X-CSRF-Token header from /session/token.
+      parameters:
+        - { name: tracking_number, in: path, required: true, schema: { type: string } }
+        - { name: _format, in: query, required: true, schema: { type: string, enum: [json] } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision: { type: string, enum: [approve, reject] }
+                comment: { type: string, description: Required (10+ characters) when rejecting }
+      responses:
+        '200':
+          description: Updated application
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Application' }
+        '400': { description: 'Invalid body or missing rejection reason' }
+        '403': { description: 'Caller may not decide at this stage (wrong role, other department, or own application)' }
+        '404': { description: 'Not found or not visible' }
+        '409': { description: 'Application changed concurrently; reload and retry' }
+components:
+  securitySchemes:
+    basicAuth: { type: http, scheme: basic }
+    cookieAuth: { type: apiKey, in: cookie, name: SESS }
+  schemas:
+    ApplicationSummary:
+      type: object
+      properties:
+        tracking_number: { type: string }
+        stage: { type: string }
+        stage_label: { type: string }
+        applicant_name: { type: string }
+        job_title: { type: string }
+        department: { type: object, properties: { id: { type: integer }, name: { type: string } } }
+        division: { type: object, properties: { id: { type: integer }, name: { type: string } } }
+        employment_category: { type: string }
+        start_date: { type: string, format: date }
+        submitted: { type: string, format: date-time }
+        updated: { type: string, format: date-time }
+        equipment_total: { type: integer, nullable: true }
+        benefits_monthly_total: { type: number, nullable: true, description: null when restricted for the caller }
+        requires_finance_approval: { type: boolean }
+        can_decide: { type: boolean }
+        _links: { type: object, properties: { self: { type: string }, html: { type: string } } }
+    Application:
+      allOf:
+        - $ref: '#/components/schemas/ApplicationSummary'
+        - type: object
+          properties:
+            route: { type: array, items: { type: string } }
+            decisions:
+              type: array
+              items:
+                type: object
+                properties:
+                  stage: { type: string }
+                  decision: { type: string }
+                  to_stage: { type: string }
+                  reviewer: { type: string }
+                  comment: { type: string }
+                  created: { type: string, format: date-time }
+            documents:
+              type: array
+              items: { type: object, properties: { field: { type: string }, filename: { type: string }, size: { type: integer }, href: { type: string } } }
+            data: { type: object, additionalProperties: true, description: Submission values the caller may see }

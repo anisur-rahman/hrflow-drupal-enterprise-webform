@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {  }
+name: Departments
+vid: hrflow_department
+description: 'Organizational departments (top level) and their divisions (children). Drives the dependent department/division dropdowns.'
+weight: 0
+new_revision: false

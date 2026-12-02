@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - hrflow_core
+id: hrflow_departments
+label: 'HRFlow departments'
+category: HRFlow
+likert: false
+options: ''

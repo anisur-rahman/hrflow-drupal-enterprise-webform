@@ -1,0 +1,15 @@
+{
+  "name": "hrflow-drupal-enterprise-webform",
+  "private": true,
+  "description": "End-to-end and accessibility tests for HRFlow Enterprise eForms.",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:a11y": "playwright test tests/e2e/accessibility.spec.ts",
+    "screenshots": "playwright test tests/e2e/screenshots.spec.ts --project=screenshots",
+    "theme:build": "npm --prefix web/themes/custom/hrflow_uswds run build"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.1",
+    "@playwright/test": "1.49.1"
+  }
+}

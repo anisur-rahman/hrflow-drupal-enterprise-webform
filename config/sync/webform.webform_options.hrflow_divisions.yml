@@ -1,0 +1,14 @@
+uuid: 43d3d4db-d5ec-4849-84c1-5fad0cd31c5d
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - hrflow_core
+_core:
+  default_config_hash: Mg9nMo5rcXvIQHbUqlK3u0Si2oI1nOPRluXMrcBlorw
+id: hrflow_divisions
+label: 'HRFlow divisions'
+category: HRFlow
+likert: false
+options: ''

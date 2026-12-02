@@ -1,0 +1,61 @@
+{#
+/**
+ * @file
+ * Page layout: demo banner, USWDS basic header, main content, slim footer.
+ *
+ * This is a demonstration application, so it deliberately does NOT use the
+ * official U.S. government banner.
+ */
+#}
+<section class="hrflow-demo-banner" aria-label="{{ 'Environment notice'|t }}">
+  <div class="grid-container">
+    <p><strong>{{ 'Demonstration environment.'|t }}</strong> {{ 'All people, records and documents are synthetic. Do not enter real personal information.'|t }}</p>
+  </div>
+</section>
+
+<div class="usa-overlay"></div>
+<header class="usa-header usa-header--basic hrflow-header">
+  <div class="usa-nav-container">
+    <div class="usa-navbar">
+      <div class="usa-logo hrflow-logo">
+        <em class="usa-logo__text">
+          <a href="{{ path('<front>') }}" title="{{ 'Home'|t }}" rel="home">
+            <img src="{{ logo_url }}" alt="" width="40" height="40" class="hrflow-logo__mark">
+            <span>{{ site_name }}</span>
+          </a>
+        </em>
+      </div>
+      <button type="button" class="usa-menu-btn">{{ 'Menu'|t }}</button>
+    </div>
+    <nav aria-label="{{ 'Primary'|t }}" class="usa-nav">
+      <button type="button" class="usa-nav__close"><img src="{{ close_icon }}" role="img" alt="{{ 'Close'|t }}"></button>
+      {{ page.primary_menu }}
+      {% if page.secondary_menu %}
+        <div class="usa-nav__secondary">{{ page.secondary_menu }}</div>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" class="hrflow-main" tabindex="-1">
+  <div class="grid-container">
+    {{ page.breadcrumb }}
+    {{ page.highlighted }}
+    {{ page.content_top }}
+    {{ page.content }}
+  </div>
+</main>
+
+<footer class="usa-footer usa-footer--slim hrflow-footer">
+  <div class="usa-footer__primary-section">
+    <div class="grid-container">
+      {{ page.footer }}
+    </div>
+  </div>
+  <div class="usa-footer__secondary-section">
+    <div class="grid-container">
+      <p>{{ site_name }}{% if site_slogan %} · {{ site_slogan }}{% endif %}</p>
+      <p class="hrflow-footer__note">{{ 'Built with Drupal 11, Webform and the U.S. Web Design System. Accessibility target: WCAG 2.2 AA and Section 508.'|t }}</p>
+    </div>
+  </div>
+</footer>

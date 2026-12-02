@@ -1,0 +1,35 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for HRFlow Site.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function hrflow_site_install(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  $config_factory = \Drupal::configFactory();
+  $config_factory->getEditable('system.site')
+    ->set('page.front', '/hrflow')
+    ->set('slogan', 'Enterprise employee onboarding eForms')
+    ->save();
+  // HRFlow provides its own "Home" link; hide the standard profile's one.
+  $menu_link_manager = \Drupal::service('plugin.manager.menu.link');
+  if ($menu_link_manager->hasDefinition('standard.front_page')) {
+    $menu_link_manager->updateDefinition('standard.front_page', ['enabled' => FALSE]);
+  }
+  // Accounts are provisioned by administrators (or SSO), never self-registered.
+  $config_factory->getEditable('user.settings')
+    ->set('register', 'admin_only')
+    ->save();
+  // Keep error detail out of pages; it stays in the log.
+  $config_factory->getEditable('system.logging')
+    ->set('error_level', 'hide')
+    ->save();
+}

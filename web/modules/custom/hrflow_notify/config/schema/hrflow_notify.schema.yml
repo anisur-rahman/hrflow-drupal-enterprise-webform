@@ -1,0 +1,12 @@
+hrflow_notify.settings:
+  type: config_object
+  label: 'HRFlow notification settings'
+  mapping:
+    enabled:
+      type: boolean
+      label: 'Send notifications'
+    stage_roles:
+      type: sequence
+      label: 'Reviewer role per stage'
+      sequence:
+        type: string

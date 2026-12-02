@@ -1,0 +1,45 @@
+hrflow_core.settings:
+  type: config_object
+  label: 'HRFlow core settings'
+  mapping:
+    tracking_prefix:
+      type: string
+      label: 'Tracking number prefix'
+    benefits:
+      type: mapping
+      label: 'Benefit monthly rates (USD)'
+      mapping:
+        medical:
+          type: sequence
+          label: 'Medical plan rates'
+          sequence:
+            type: integer
+        dental:
+          type: integer
+        vision:
+          type: integer
+        supplemental_life:
+          type: integer
+        fsa_annual_max:
+          type: integer
+    equipment:
+      type: mapping
+      label: 'Equipment catalog'
+      mapping:
+        items:
+          type: sequence
+          sequence:
+            type: mapping
+            mapping:
+              label:
+                type: label
+              price:
+                type: integer
+        monitor_price:
+          type: integer
+        monitor_max:
+          type: integer
+        home_office_kit_price:
+          type: integer
+        justification_threshold:
+          type: integer

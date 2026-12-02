@@ -1,0 +1,7 @@
+enabled: true
+# Role notified when an application enters each stage. Manager review is
+# routed to managers of the application's department instead.
+stage_roles:
+  hr_review: hrflow_hr
+  finance_review: hrflow_finance
+  it_provisioning: hrflow_it

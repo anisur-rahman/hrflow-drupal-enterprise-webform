@@ -1,0 +1,26 @@
+uuid: e8e70a4b-46d1-451f-aef4-bc32e04e22e9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hrflow_body
+    - node.type.hrflow_resource
+  module:
+    - text
+_core:
+  default_config_hash: kJD29KVzhm7Q2FIPKnwxZnAKs3aBfrMrEONgU7zwHn0
+id: node.hrflow_resource.field_hrflow_body
+field_name: field_hrflow_body
+entity_type: node
+bundle: hrflow_resource
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

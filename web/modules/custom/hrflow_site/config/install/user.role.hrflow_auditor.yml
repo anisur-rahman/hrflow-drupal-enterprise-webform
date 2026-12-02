@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - hrflow_audit
+  - node
+id: hrflow_auditor
+label: Security auditor
+weight: 8
+is_admin: false
+permissions:
+- access content
+- view hrflow audit log

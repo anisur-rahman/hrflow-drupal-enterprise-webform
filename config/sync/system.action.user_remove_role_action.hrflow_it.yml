@@ -1,0 +1,14 @@
+uuid: a6496545-5782-4c94-b33f-0d7f933b7fdf
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hrflow_it
+  module:
+    - user
+id: user_remove_role_action.hrflow_it
+label: 'Remove the IT specialist role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: hrflow_it

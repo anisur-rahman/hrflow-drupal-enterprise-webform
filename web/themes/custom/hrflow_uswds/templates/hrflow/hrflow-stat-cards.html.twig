@@ -1,0 +1,5 @@
+<ul class="hrflow-stat-cards" aria-label="{{ 'Key figures'|t }}">
+  {% for stat in stats %}
+    {{ include('hrflow_uswds:stat-card', {value: stat.value, label: stat.label, emphasis: stat.emphasis|default(false)}, with_context = false) }}
+  {% endfor %}
+</ul>

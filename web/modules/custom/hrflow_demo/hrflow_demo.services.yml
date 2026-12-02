@@ -1,0 +1,6 @@
+services:
+  _defaults:
+    autowire: true
+  hrflow_demo.seeder:
+    class: Drupal\hrflow_demo\DemoSeeder
+  Drupal\hrflow_demo\DemoSeeder: '@hrflow_demo.seeder'

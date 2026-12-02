@@ -1,0 +1,24 @@
+{#
+/**
+ * @file
+ * Drupal messages rendered with the alert SDC.
+ */
+#}
+<div data-drupal-messages class="hrflow-messages">
+  {% for type, messages in message_list %}
+    {% embed 'hrflow_uswds:alert' with {
+      type: uswds_types[type]|default('info'),
+      heading: type == 'error' ? 'There is a problem'|t : null,
+      slim: type != 'error',
+      messages: messages,
+    } only %}
+      {% block body %}
+        {% if messages|length > 1 %}
+          <ul class="usa-list">{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
+        {% else %}
+          {{ messages|first }}
+        {% endif %}
+      {% endblock %}
+    {% endembed %}
+  {% endfor %}
+</div>

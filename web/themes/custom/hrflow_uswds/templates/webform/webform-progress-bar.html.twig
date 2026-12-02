@@ -1,0 +1,11 @@
+{#
+/**
+ * @file
+ * Webform wizard progress rendered with the step-indicator SDC.
+ */
+#}
+{{ include('hrflow_uswds:step-indicator', {
+  steps: steps,
+  label: 'Onboarding form progress'|t,
+  heading_level: 2,
+}, with_context = false) }}

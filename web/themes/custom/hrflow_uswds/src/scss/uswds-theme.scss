@@ -1,0 +1,135 @@
+// HRFlow black-and-white USWDS theme.
+//
+// Only the USWDS packages the application uses are compiled. Theme tokens
+// map every "brand" color to the gray scale; meaning is never carried by
+// color alone (icons, text, borders and underlines carry it instead).
+@use "uswds-core" with (
+  $theme-image-path: "../assets/uswds/img",
+  $theme-font-path: "../assets/uswds/fonts",
+  $theme-show-notifications: false,
+  $theme-show-compile-warnings: false,
+  $theme-font-type-sans: "public-sans",
+  $theme-font-role-heading: "sans",
+  $theme-font-role-body: "sans",
+  $theme-font-role-ui: "sans",
+  $theme-style-body-element: true,
+  $theme-global-link-styles: true,
+  $theme-global-paragraph-styles: true,
+  $theme-global-content-styles: true,
+  $theme-body-font-size: "sm",
+
+  $theme-color-base-family: "gray",
+  $theme-color-base-lightest: "gray-2",
+  $theme-color-base-lighter: "gray-5",
+  $theme-color-base-light: "gray-30",
+  $theme-color-base: "gray-50",
+  $theme-color-base-dark: "gray-70",
+  $theme-color-base-darker: "gray-80",
+  $theme-color-base-darkest: "gray-90",
+  $theme-color-base-ink: "gray-90",
+
+  $theme-color-primary-lighter: "gray-5",
+  $theme-color-primary-light: "gray-30",
+  $theme-color-primary: "gray-90",
+  $theme-color-primary-vivid: "gray-90",
+  $theme-color-primary-dark: "gray-70",
+  $theme-color-primary-darker: "gray-60",
+
+  $theme-color-secondary-lighter: "gray-5",
+  $theme-color-secondary-light: "gray-30",
+  $theme-color-secondary: "gray-70",
+  $theme-color-secondary-vivid: "gray-70",
+  $theme-color-secondary-dark: "gray-80",
+  $theme-color-secondary-darker: "gray-90",
+
+  $theme-color-accent-cool-lighter: "gray-5",
+  $theme-color-accent-cool-light: "gray-10",
+  $theme-color-accent-cool: "gray-20",
+  $theme-color-accent-cool-dark: "gray-60",
+  $theme-color-accent-cool-darker: "gray-80",
+  $theme-color-accent-warm-lighter: "gray-5",
+  $theme-color-accent-warm-light: "gray-10",
+  $theme-color-accent-warm: "gray-20",
+  $theme-color-accent-warm-dark: "gray-60",
+  $theme-color-accent-warm-darker: "gray-80",
+
+  $theme-color-error-lighter: "gray-5",
+  $theme-color-error-light: "gray-30",
+  $theme-color-error: "gray-90",
+  $theme-color-error-dark: "gray-90",
+  $theme-color-error-darker: "gray-90",
+  $theme-color-warning-lighter: "gray-5",
+  $theme-color-warning-light: "gray-10",
+  $theme-color-warning: "gray-50",
+  $theme-color-warning-dark: "gray-70",
+  $theme-color-warning-darker: "gray-90",
+  $theme-color-success-lighter: "gray-5",
+  $theme-color-success-light: "gray-30",
+  $theme-color-success: "gray-70",
+  $theme-color-success-dark: "gray-80",
+  $theme-color-success-darker: "gray-90",
+  $theme-color-info-lighter: "gray-5",
+  $theme-color-info-light: "gray-10",
+  $theme-color-info: "gray-60",
+  $theme-color-info-dark: "gray-80",
+  $theme-color-info-darker: "gray-90",
+  $theme-color-emergency: "gray-90",
+  $theme-color-emergency-dark: "gray-90",
+  $theme-color-disabled-light: "gray-10",
+  $theme-color-disabled: "gray-20",
+  $theme-color-disabled-dark: "gray-50",
+
+  $theme-link-color: "gray-90",
+  $theme-link-visited-color: "gray-70",
+  $theme-link-hover-color: "gray-90",
+  $theme-link-active-color: "gray-90",
+  $theme-focus-color: "gray-90",
+  $theme-focus-width: 1,
+  $theme-focus-offset: 0.5,
+  $theme-banner-background-color: "gray-5",
+  $theme-step-indicator-segment-color-pending: "gray-10",
+  $theme-step-indicator-segment-color-complete: "gray-70",
+  $theme-step-indicator-segment-color-current: "gray-90",
+  $theme-step-indicator-text-pending-color: "gray-60",
+  $theme-footer-max-width: "desktop-lg",
+  $theme-header-max-width: "desktop-lg",
+  $theme-grid-container-max-width: "desktop-lg"
+);
+
+@forward "uswds-global";
+@forward "uswds-typography";
+@forward "uswds-helpers";
+@forward "usa-skipnav";
+@forward "usa-banner";
+@forward "usa-header";
+@forward "usa-nav";
+@forward "usa-footer";
+@forward "usa-identifier";
+@forward "usa-layout-grid";
+@forward "usa-button";
+@forward "usa-button-group";
+@forward "usa-form";
+@forward "usa-form-group";
+@forward "usa-label";
+@forward "usa-hint";
+@forward "usa-legend";
+@forward "usa-fieldset";
+@forward "usa-input";
+@forward "usa-input-prefix-suffix";
+@forward "usa-select";
+@forward "usa-textarea";
+@forward "usa-checkbox";
+@forward "usa-radio";
+@forward "usa-error-message";
+@forward "usa-alert";
+@forward "usa-step-indicator";
+@forward "usa-table";
+@forward "usa-card";
+@forward "usa-tag";
+@forward "usa-summary-box";
+@forward "usa-pagination";
+@forward "usa-breadcrumb";
+@forward "usa-list";
+@forward "usa-prose";
+@forward "usa-intro";
+@forward "usa-section";

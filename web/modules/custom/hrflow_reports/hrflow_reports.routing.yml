@@ -1,0 +1,30 @@
+hrflow_reports.application_pdf:
+  path: '/hrflow/applications/{application}/pdf'
+  defaults:
+    _controller: '\Drupal\hrflow_reports\Controller\ReportsController::pdf'
+  requirements:
+    _hrflow_application_access: 'view'
+  options:
+    parameters:
+      application:
+        type: hrflow_application
+    no_cache: TRUE
+
+hrflow_reports.page:
+  path: '/hrflow/reports'
+  defaults:
+    _form: '\Drupal\hrflow_reports\Form\ReportsForm'
+    _title: 'Reports and CSV export'
+  requirements:
+    _permission: 'export hrflow reports'
+  options:
+    no_cache: TRUE
+
+hrflow_reports.csv:
+  path: '/hrflow/reports/applications.csv'
+  defaults:
+    _controller: '\Drupal\hrflow_reports\Controller\ReportsController::csv'
+  requirements:
+    _permission: 'export hrflow reports'
+  options:
+    no_cache: TRUE

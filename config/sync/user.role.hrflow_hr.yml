@@ -1,0 +1,31 @@
+uuid: 6dca5ea0-cc40-46d0-91b8-dca37644c2a4
+langcode: en
+status: true
+dependencies:
+  config:
+    - rest.resource.hrflow_application
+    - rest.resource.hrflow_application_collection
+    - rest.resource.hrflow_application_decision
+  module:
+    - hrflow_api
+    - hrflow_dashboard
+    - hrflow_reports
+    - hrflow_workflow
+    - rest
+    - system
+_core:
+  default_config_hash: q4BxDwmkxUly7pxLt6XhI-qhUs008AtkwUbdbJ6Sp48
+id: hrflow_hr
+label: 'HR specialist'
+weight: 4
+is_admin: false
+permissions:
+  - 'access content'
+  - 'access hrflow hr dashboard'
+  - 'decide hrflow hr review'
+  - 'export hrflow reports'
+  - 'restful get hrflow_application'
+  - 'restful get hrflow_application_collection'
+  - 'restful post hrflow_application_decision'
+  - 'view any hrflow application'
+  - 'view hrflow api documentation'

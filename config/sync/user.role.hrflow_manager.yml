@@ -1,0 +1,31 @@
+uuid: dab71bf7-3e48-4da8-ade2-bc8dfa8f7bb8
+langcode: en
+status: true
+dependencies:
+  config:
+    - rest.resource.hrflow_application
+    - rest.resource.hrflow_application_collection
+    - rest.resource.hrflow_application_decision
+  module:
+    - hrflow_api
+    - hrflow_dashboard
+    - hrflow_reports
+    - hrflow_workflow
+    - rest
+    - system
+_core:
+  default_config_hash: DLHfuTcdA6eAoPyiOQCouorILqA13b2j7dnv4bWuBZU
+id: hrflow_manager
+label: 'Hiring manager'
+weight: 5
+is_admin: false
+permissions:
+  - 'access content'
+  - 'access hrflow manager dashboard'
+  - 'decide hrflow manager review'
+  - 'export hrflow reports'
+  - 'restful get hrflow_application'
+  - 'restful get hrflow_application_collection'
+  - 'restful post hrflow_application_decision'
+  - 'view department hrflow applications'
+  - 'view hrflow api documentation'

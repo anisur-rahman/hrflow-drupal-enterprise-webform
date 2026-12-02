@@ -1,0 +1,58 @@
+hrflow_workflow.application:
+  path: '/hrflow/applications/{application}'
+  defaults:
+    _controller: '\Drupal\hrflow_workflow\Controller\ApplicationController::view'
+    _title_callback: '\Drupal\hrflow_workflow\Controller\ApplicationController::title'
+  requirements:
+    _hrflow_application_access: 'view'
+  options:
+    parameters:
+      application:
+        type: hrflow_application
+    no_cache: TRUE
+
+hrflow_workflow.decision:
+  path: '/hrflow/applications/{application}/decision'
+  defaults:
+    _form: '\Drupal\hrflow_workflow\Form\DecisionForm'
+    _title_callback: '\Drupal\hrflow_workflow\Form\DecisionForm::title'
+  requirements:
+    _hrflow_application_access: 'decide'
+  options:
+    parameters:
+      application:
+        type: hrflow_application
+    no_cache: TRUE
+
+hrflow_workflow.document:
+  path: '/hrflow/applications/{application}/documents/{file}'
+  defaults:
+    _controller: '\Drupal\hrflow_workflow\Controller\ApplicationController::document'
+  requirements:
+    _hrflow_application_access: 'view'
+    file: '\d+'
+  options:
+    parameters:
+      application:
+        type: hrflow_application
+      file:
+        type: entity:file
+    no_cache: TRUE
+
+hrflow_workflow.my_applications:
+  path: '/hrflow/my-applications'
+  defaults:
+    _controller: '\Drupal\hrflow_workflow\Controller\ApplicationController::mine'
+    _title: 'My applications'
+  requirements:
+    _permission: 'view own hrflow applications'
+  options:
+    no_cache: TRUE
+
+hrflow_workflow.track:
+  path: '/hrflow/track'
+  defaults:
+    _form: '\Drupal\hrflow_workflow\Form\TrackLookupForm'
+    _title: 'Track an application'
+  requirements:
+    _user_is_logged_in: 'TRUE'

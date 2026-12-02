@@ -1,0 +1,10 @@
+services:
+  _defaults:
+    autowire: true
+  hrflow_notify.notifier:
+    class: Drupal\hrflow_notify\Notifier
+  Drupal\hrflow_notify\Notifier: '@hrflow_notify.notifier'
+  hrflow_notify.subscriber:
+    class: Drupal\hrflow_notify\EventSubscriber\NotificationSubscriber
+    tags:
+      - { name: event_subscriber }

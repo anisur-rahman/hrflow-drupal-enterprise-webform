@@ -1,0 +1,18 @@
+name: 'HRFlow Site'
+type: module
+description: 'Site-building configuration for HRFlow: roles and permissions, content type, menus and site settings. Enabling it enables the whole application.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - drupal:menu_link_content
+  - drupal:node
+  - drupal:path
+  - drupal:text
+  - hrflow:hrflow_api
+  - hrflow:hrflow_audit
+  - hrflow:hrflow_core
+  - hrflow:hrflow_dashboard
+  - hrflow:hrflow_notify
+  - hrflow:hrflow_reports
+  - hrflow:hrflow_security
+  - hrflow:hrflow_workflow

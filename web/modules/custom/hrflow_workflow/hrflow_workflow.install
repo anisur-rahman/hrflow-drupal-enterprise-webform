@@ -1,0 +1,59 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for HRFlow Workflow.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function hrflow_workflow_schema(): array {
+  $schema['hrflow_application'] = [
+    'description' => 'One row per submitted onboarding application and its workflow state.',
+    'fields' => [
+      'sid' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'description' => 'Webform submission ID.'],
+      'tracking_number' => ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE],
+      'webform_id' => ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE, 'default' => ''],
+      'uid' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0, 'description' => 'Applicant user ID.'],
+      'applicant_name' => ['type' => 'varchar', 'length' => 128, 'not null' => TRUE, 'default' => ''],
+      'job_title' => ['type' => 'varchar', 'length' => 128, 'not null' => TRUE, 'default' => ''],
+      'department' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0, 'description' => 'Department term ID.'],
+      'division' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0, 'description' => 'Division term ID.'],
+      'employment_category' => ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE, 'default' => ''],
+      'start_date' => ['type' => 'varchar_ascii', 'length' => 10, 'not null' => TRUE, 'default' => ''],
+      'equipment_total' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+      'benefits_monthly_total' => ['type' => 'numeric', 'precision' => 10, 'scale' => 2, 'not null' => TRUE, 'default' => 0],
+      'stage' => ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE, 'default' => 'hr_review'],
+      'submitted' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+      'changed' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+      'closed' => ['type' => 'int', 'not null' => FALSE, 'description' => 'Completed or rejected time.'],
+    ],
+    'primary key' => ['sid'],
+    'unique keys' => ['tracking_number' => ['tracking_number']],
+    'indexes' => [
+      'stage' => ['stage'],
+      'uid' => ['uid'],
+      'department' => ['department'],
+      'submitted' => ['submitted'],
+    ],
+  ];
+  $schema['hrflow_application_decision'] = [
+    'description' => 'Immutable history of workflow decisions.',
+    'fields' => [
+      'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+      'sid' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+      'stage' => ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE],
+      'decision' => ['type' => 'varchar_ascii', 'length' => 16, 'not null' => TRUE],
+      'to_stage' => ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE],
+      'uid' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      'comment' => ['type' => 'text', 'size' => 'normal', 'not null' => FALSE],
+      'created' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+    ],
+    'primary key' => ['id'],
+    'indexes' => ['sid' => ['sid']],
+  ];
+  return $schema;
+}

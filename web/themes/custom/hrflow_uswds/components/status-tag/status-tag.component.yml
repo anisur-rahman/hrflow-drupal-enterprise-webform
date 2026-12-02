@@ -1,0 +1,12 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Status tag
+status: stable
+description: 'Workflow stage tag. Stages are distinguished by text and border style, never color alone.'
+props:
+  type: object
+  required: [label]
+  properties:
+    stage:
+      type: [string, 'null']
+    label:
+      type: [string, object]

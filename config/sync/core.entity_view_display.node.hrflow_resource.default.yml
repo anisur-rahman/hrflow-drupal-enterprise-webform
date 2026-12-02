@@ -1,0 +1,26 @@
+uuid: 9a21824d-6408-4dd2-a895-5d8340ea4a96
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.hrflow_resource.field_hrflow_body
+    - node.type.hrflow_resource
+  module:
+    - text
+    - user
+_core:
+  default_config_hash: q_laWGdqPXyMKZEyDT02r3j76YlSNR7f1S0DQV-rwpc
+id: node.hrflow_resource.default
+targetEntityType: node
+bundle: hrflow_resource
+mode: default
+content:
+  field_hrflow_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  links: true

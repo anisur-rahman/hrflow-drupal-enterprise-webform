@@ -1,0 +1,14 @@
+uuid: 8029d39c-4641-45a5-982d-e5348e237a9b
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hrflow_employee
+  module:
+    - user
+id: user_add_role_action.hrflow_employee
+label: 'Add the Employee (new hire) role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: hrflow_employee

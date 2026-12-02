@@ -1,0 +1,18 @@
+{#
+/**
+ * @file
+ * Departments directory. Variables: departments (name, divisions, managers).
+ */
+#}
+<div class="hrflow-departments">
+  {% for d in departments %}
+    <section class="hrflow-department" aria-labelledby="dept-{{ loop.index }}">
+      <h2 id="dept-{{ loop.index }}">{{ d.name }}</h2>
+      <p><strong>{{ 'Managers'|t }}:</strong> {{ d.managers ? d.managers|join(', ') : 'None assigned'|t }}</p>
+      <p><strong>{{ 'Divisions'|t }}:</strong></p>
+      <ul class="usa-list">{% for div in d.divisions %}<li>{{ div }}</li>{% endfor %}</ul>
+    </section>
+  {% else %}
+    <p>{{ 'No departments have been created yet.'|t }}</p>
+  {% endfor %}
+</div>

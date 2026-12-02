@@ -1,0 +1,35 @@
+uuid: eebbd7d4-7e81-43de-8425-18e58b88f93b
+langcode: en
+status: true
+dependencies:
+  config:
+    - rest.resource.hrflow_application
+    - rest.resource.hrflow_application_collection
+  module:
+    - hrflow_api
+    - hrflow_audit
+    - hrflow_core
+    - hrflow_dashboard
+    - hrflow_reports
+    - hrflow_workflow
+    - rest
+    - system
+_core:
+  default_config_hash: BiqNNUj65Hc_TqK4Q_rwWHw3MvWBLtek3QyviFlmxSs
+id: hrflow_admin
+label: 'HRFlow administrator'
+weight: 9
+is_admin: false
+permissions:
+  - 'access content'
+  - 'access hrflow finance dashboard'
+  - 'access hrflow hr dashboard'
+  - 'access hrflow it dashboard'
+  - 'access hrflow manager dashboard'
+  - 'administer hrflow'
+  - 'export hrflow reports'
+  - 'restful get hrflow_application'
+  - 'restful get hrflow_application_collection'
+  - 'view any hrflow application'
+  - 'view hrflow api documentation'
+  - 'view hrflow audit log'

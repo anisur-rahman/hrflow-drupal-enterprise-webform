@@ -1,0 +1,20 @@
+name: 'HRFlow USWDS'
+type: theme
+description: 'Black-and-white U.S. Web Design System theme for HRFlow Enterprise eForms, built with Single Directory Components. WCAG 2.2 AA.'
+package: HRFlow
+core_version_requirement: ^11
+base theme: stable9
+logo: logo.svg
+libraries:
+  - hrflow_uswds/global
+regions:
+  primary_menu: 'Primary menu'
+  secondary_menu: 'Secondary menu (account)'
+  breadcrumb: Breadcrumb
+  highlighted: 'Highlighted (messages)'
+  content_top: 'Content top (title, tabs)'
+  content: Content
+  footer: Footer
+libraries-override:
+  webform/webform.progress.bar: false
+  webform/webform.progress.tracker: false

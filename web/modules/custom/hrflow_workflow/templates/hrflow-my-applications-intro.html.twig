@@ -1,0 +1,17 @@
+{#
+/**
+ * @file
+ * Intro for the applicant's dashboard. Variables: has_draft, form_url.
+ */
+#}
+<div class="hrflow-my-intro">
+  {% if has_draft %}
+    <div class="usa-alert usa-alert--info usa-alert--slim" role="status">
+      <div class="usa-alert__body">
+        <p class="usa-alert__text">{{ 'You have a saved draft.'|t }} <a href="{{ form_url }}">{{ 'Continue your onboarding form'|t }}</a></p>
+      </div>
+    </div>
+  {% else %}
+    <p><a class="usa-button" href="{{ form_url }}">{{ 'Start onboarding form'|t }}</a></p>
+  {% endif %}
+</div>

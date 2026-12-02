@@ -1,0 +1,12 @@
+{#
+/**
+ * @file
+ * Menu blocks: the page template supplies the <nav> for main and account
+ * menus; the footer menu gets its own landmark.
+ */
+#}
+{% if derivative_plugin_id == 'footer' %}
+  <nav class="usa-footer__nav" aria-label="{{ 'Footer'|t }}">{{ content }}</nav>
+{% else %}
+  {{ content }}
+{% endif %}

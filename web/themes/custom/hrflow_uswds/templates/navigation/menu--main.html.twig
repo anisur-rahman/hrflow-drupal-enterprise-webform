@@ -1,0 +1,9 @@
+{% if items %}
+  <ul class="usa-nav__primary usa-accordion">
+    {% for item in items %}
+      <li class="usa-nav__primary-item">
+        <a class="usa-nav-link{{ item.is_current ? ' usa-current' }}" href="{{ item.url }}"{% if item.is_current %} aria-current="page"{% endif %}><span>{{ item.title }}</span></a>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

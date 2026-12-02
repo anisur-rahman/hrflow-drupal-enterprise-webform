@@ -1,0 +1,14 @@
+uuid: d9af9d35-1221-405e-818c-9c4780cdad48
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hrflow_auditor
+  module:
+    - user
+id: user_remove_role_action.hrflow_auditor
+label: 'Remove the Security auditor role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: hrflow_auditor

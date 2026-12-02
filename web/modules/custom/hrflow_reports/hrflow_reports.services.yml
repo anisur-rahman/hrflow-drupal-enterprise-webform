@@ -1,0 +1,9 @@
+services:
+  _defaults:
+    autowire: true
+  hrflow_reports.pdf:
+    class: Drupal\hrflow_reports\PdfGenerator
+  Drupal\hrflow_reports\PdfGenerator: '@hrflow_reports.pdf'
+  hrflow_reports.csv:
+    class: Drupal\hrflow_reports\CsvExporter
+  Drupal\hrflow_reports\CsvExporter: '@hrflow_reports.csv'

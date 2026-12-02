@@ -1,0 +1,53 @@
+uuid: 35270f7f-ac37-4e5b-b304-052a1245ff83
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.hrflow_resource.field_hrflow_body
+    - node.type.hrflow_resource
+  module:
+    - path
+    - text
+_core:
+  default_config_hash: eFfhdJktmjtfWJNqb8NB3x6nmuV4Y_MIBuHNci-wDDc
+id: node.hrflow_resource.default
+targetEntityType: node
+bundle: hrflow_resource
+mode: default
+content:
+  field_hrflow_body:
+    type: text_textarea_with_summary
+    weight: 1
+    region: content
+    settings:
+      rows: 12
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 120
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  promote: true
+  sticky: true
+  uid: true

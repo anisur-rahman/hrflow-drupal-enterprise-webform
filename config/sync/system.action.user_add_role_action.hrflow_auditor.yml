@@ -1,0 +1,14 @@
+uuid: ec690d35-4b37-4652-8633-6f93948afadb
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hrflow_auditor
+  module:
+    - user
+id: user_add_role_action.hrflow_auditor
+label: 'Add the Security auditor role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: hrflow_auditor

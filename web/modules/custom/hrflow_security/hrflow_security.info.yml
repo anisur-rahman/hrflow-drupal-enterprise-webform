@@ -1,0 +1,7 @@
+name: 'HRFlow Security'
+type: module
+description: 'Field-level access policy (PII redaction), security response headers and HRFlow security permissions.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - drupal:user

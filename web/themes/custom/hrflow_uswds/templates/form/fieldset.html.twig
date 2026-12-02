@@ -1,0 +1,12 @@
+<fieldset{{ attributes.addClass('js-form-item', 'form-item', 'js-form-wrapper', 'form-wrapper') }}>
+  {% if legend.title is not empty %}
+    <legend{{ legend.attributes.addClass(legend_span.attributes.hasClass('visually-hidden') ? 'usa-sr-only') }}>{{ legend.title }}
+      {%- if required -%}{{ ' ' }}<abbr title="{{ 'required'|t }}" class="usa-hint usa-hint--required">*</abbr>{%- endif -%}
+    </legend>
+  {% endif %}
+  {% if description.content %}<div{{ description.attributes.addClass('usa-hint') }}>{{ description.content }}</div>{% endif %}
+  {% if errors %}<span class="usa-error-message" role="alert">{{ errors }}</span>{% endif %}
+  {% if prefix %}<span class="field-prefix">{{ prefix }}</span>{% endif %}
+  {{ children }}
+  {% if suffix %}<span class="field-suffix">{{ suffix }}</span>{% endif %}
+</fieldset>

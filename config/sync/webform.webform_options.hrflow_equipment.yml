@@ -1,0 +1,14 @@
+uuid: 9384a238-2b81-46a2-87f8-b75ad54d2f52
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - hrflow_core
+_core:
+  default_config_hash: 5LQJoatPBhrq2_o4915DyJFe90mNbZp4wot12o7KuPk
+id: hrflow_equipment
+label: 'HRFlow equipment catalog'
+category: HRFlow
+likert: false
+options: ''

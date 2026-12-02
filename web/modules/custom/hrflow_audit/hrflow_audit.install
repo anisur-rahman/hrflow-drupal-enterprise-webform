@@ -1,0 +1,40 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for HRFlow Audit.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function hrflow_audit_schema(): array {
+  $schema['hrflow_audit_log'] = [
+    'description' => 'Append-only, hash-chained audit trail.',
+    'fields' => [
+      'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+      'created' => ['type' => 'int', 'not null' => TRUE, 'default' => 0, 'description' => 'Unix timestamp.'],
+      'uid' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      'username' => ['type' => 'varchar', 'length' => 60, 'not null' => TRUE, 'default' => '', 'description' => 'User name snapshot at event time.'],
+      'ip' => ['type' => 'varchar', 'length' => 45, 'not null' => TRUE, 'default' => ''],
+      'action' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => TRUE, 'default' => ''],
+      'target_type' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => TRUE, 'default' => ''],
+      'target_id' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => TRUE, 'default' => ''],
+      'tracking_number' => ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE, 'default' => ''],
+      'message' => ['type' => 'varchar', 'length' => 512, 'not null' => TRUE, 'default' => ''],
+      'context' => ['type' => 'text', 'size' => 'normal', 'not null' => FALSE, 'description' => 'JSON context (never contains PII field values).'],
+      'prev_hash' => ['type' => 'char', 'length' => 64, 'not null' => TRUE, 'default' => ''],
+      'hash' => ['type' => 'char', 'length' => 64, 'not null' => TRUE, 'default' => ''],
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'created' => ['created'],
+      'action' => ['action'],
+      'uid' => ['uid'],
+      'tracking_number' => ['tracking_number'],
+    ],
+  ];
+  return $schema;
+}

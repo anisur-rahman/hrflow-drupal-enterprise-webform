@@ -1,0 +1,15 @@
+hrflow_api.docs:
+  path: '/hrflow/api-docs'
+  defaults:
+    _controller: '\Drupal\hrflow_api\Controller\ApiDocsController::page'
+    _title: 'API documentation'
+  requirements:
+    _permission: 'view hrflow api documentation'
+
+hrflow_api.openapi:
+  path: '/api/hrflow/v1/openapi.json'
+  defaults:
+    _controller: '\Drupal\hrflow_api\Controller\ApiDocsController::openapi'
+  methods: [GET]
+  requirements:
+    _permission: 'view hrflow api documentation'

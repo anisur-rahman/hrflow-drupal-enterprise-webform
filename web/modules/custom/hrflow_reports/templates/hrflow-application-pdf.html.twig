@@ -1,0 +1,65 @@
+{#
+/**
+ * @file
+ * Standalone HTML document converted to PDF by dompdf.
+ *
+ * Kept deliberately simple (CSS 2.1, no external assets) for dompdf.
+ */
+#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ 'Onboarding application'|t }} {{ summary.tracking_number }}</title>
+  <style>
+    @page { margin: 0.75in 0.6in; }
+    body { font-family: "DejaVu Sans", sans-serif; font-size: 10pt; color: #000; line-height: 1.4; }
+    h1 { font-size: 16pt; margin: 0 0 4pt; }
+    h2 { font-size: 12pt; border-bottom: 1.5pt solid #000; padding-bottom: 2pt; margin: 14pt 0 6pt; }
+    h3, legend, .webform-element--title { font-size: 10.5pt; font-weight: bold; }
+    .meta { color: #333; font-size: 8.5pt; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; border: 0.5pt solid #000; padding: 3pt 5pt; }
+    th { background: #e6e6e6; width: 32%; }
+    .steps span { display: inline-block; border: 1pt solid #000; padding: 2pt 5pt; margin: 0 3pt 3pt 0; }
+    .steps .complete { background: #000; color: #fff; }
+    .steps .current { font-weight: bold; border-width: 2pt; }
+    .footer { position: fixed; bottom: -0.45in; left: 0; right: 0; font-size: 7.5pt; text-align: center; color: #333; }
+    .webform-element { margin: 0 0 4pt; }
+    .webform-element--title { display: block; }
+    fieldset { border: 0; padding: 0; margin: 0 0 6pt; }
+  </style>
+</head>
+<body>
+  <div class="footer">{{ 'CONFIDENTIAL – contains personal information. Generated'|t }} {{ generated }} {{ 'for'|t }} {{ generated_by }}. {{ 'Fields the recipient may not view are omitted.'|t }}</div>
+  <h1>{{ 'Onboarding application'|t }} {{ summary.tracking_number }}</h1>
+  <p class="meta">HRFlow Enterprise eForms · {{ 'Synthetic demonstration data'|t }}</p>
+
+  <h2>{{ 'Summary'|t }}</h2>
+  <table>
+    <tr><th scope="row">{{ 'Applicant'|t }}</th><td>{{ summary.applicant_name }}</td></tr>
+    <tr><th scope="row">{{ 'Position'|t }}</th><td>{{ summary.job_title }}</td></tr>
+    <tr><th scope="row">{{ 'Department'|t }}</th><td>{{ summary.department }}{% if summary.division %} – {{ summary.division }}{% endif %}</td></tr>
+    <tr><th scope="row">{{ 'Start date'|t }}</th><td>{{ summary.start_date }}</td></tr>
+    <tr><th scope="row">{{ 'Status'|t }}</th><td>{{ summary.stage_label }}</td></tr>
+    {% if summary.equipment_total is not null %}<tr><th scope="row">{{ 'Equipment (one-time)'|t }}</th><td>{{ summary.equipment_total }}</td></tr>{% endif %}
+    {% if summary.benefits_monthly_total is not null %}<tr><th scope="row">{{ 'Benefits (monthly)'|t }}</th><td>{{ summary.benefits_monthly_total }}</td></tr>{% endif %}
+  </table>
+
+  <h2>{{ 'Approval progress'|t }}</h2>
+  <p class="steps">{% for step in progress %}<span class="{{ step.status }}">{{ loop.index }}. {{ step.label }} ({{ step.status }})</span>{% endfor %}</p>
+
+  <h2>{{ 'Decision history'|t }}</h2>
+  {% if decisions %}
+    <table>
+      <tr><th>{{ 'When'|t }}</th><th>{{ 'Stage'|t }}</th><th>{{ 'Decision'|t }}</th><th>{{ 'Reviewer'|t }}</th><th>{{ 'Comment'|t }}</th></tr>
+      {% for d in decisions %}<tr><td>{{ d.when }}</td><td>{{ d.stage }}</td><td>{{ d.decision }}</td><td>{{ d.reviewer }}</td><td>{{ d.comment }}</td></tr>{% endfor %}
+    </table>
+  {% else %}
+    <p>{{ 'No decisions yet.'|t }}</p>
+  {% endif %}
+
+  <h2>{{ 'Application details'|t }}</h2>
+  {{ details }}
+</body>
+</html>

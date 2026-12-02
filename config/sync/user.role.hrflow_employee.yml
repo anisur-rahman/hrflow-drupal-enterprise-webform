@@ -1,0 +1,23 @@
+uuid: 4268570a-b16b-4978-9b97-0a158325af44
+langcode: en
+status: true
+dependencies:
+  config:
+    - rest.resource.hrflow_application
+    - rest.resource.hrflow_application_collection
+  module:
+    - hrflow_workflow
+    - rest
+    - system
+_core:
+  default_config_hash: CeU3qgzp06JFTSF5S-JgcGAWeLiwNTjurD3AD4XTkZ0
+id: hrflow_employee
+label: 'Employee (new hire)'
+weight: 3
+is_admin: false
+permissions:
+  - 'access content'
+  - 'restful get hrflow_application'
+  - 'restful get hrflow_application_collection'
+  - 'submit hrflow onboarding'
+  - 'view own hrflow applications'

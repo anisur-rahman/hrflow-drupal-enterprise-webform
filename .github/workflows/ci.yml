@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Static analysis and PHPUnit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, pdo_sqlite, sqlite3, zip, intl
+          coverage: none
+          tools: composer:v2
+
+      - name: Validate composer.json and composer.lock
+        run: composer validate --strict --no-check-publish
+
+      - name: Cache Composer packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache/files
+          key: composer-${{ hashFiles('composer.lock') }}
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Security advisories (composer audit)
+        run: composer audit --locked
+
+      - name: Coding standards (PHPCS Drupal + DrupalPractice)
+        run: vendor/bin/phpcs
+
+      - name: Static analysis (PHPStan level 5)
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+      - name: PHPUnit unit tests
+        run: vendor/bin/phpunit --testsuite unit
+
+      - name: PHPUnit kernel tests (SQLite)
+        run: vendor/bin/phpunit --testsuite kernel
+
+  e2e:
+    name: Install on DDEV, Playwright and axe-core
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: static
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ddev/github-action-setup-ddev@v1
+        with:
+          autostart: false
+
+      - name: Install site from config/sync with demo data
+        run: bash scripts/install.sh
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install Playwright
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: End-to-end, security and accessibility tests
+        run: npx playwright test --project=chromium
+
+      - name: Configuration has no drift after tests
+        run: ddev drush config:status --format=list | tee /tmp/drift.txt && test ! -s /tmp/drift.txt
+
+      - name: Audit chain intact after tests
+        run: ddev drush hrflow:audit-verify
+
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

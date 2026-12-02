@@ -1,0 +1,14 @@
+uuid: ce8bf9cb-0394-4ea8-ad7d-9c11d2846d1e
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hrflow_finance
+  module:
+    - user
+id: user_remove_role_action.hrflow_finance
+label: 'Remove the Finance specialist role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: hrflow_finance

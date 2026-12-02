@@ -1,0 +1,14 @@
+uuid: c7ea55ea-72e5-4a19-a6c6-16a54d7b6005
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - hrflow_core
+_core:
+  default_config_hash: EF9Ol_UrfK1TBOHIYsAUyaD-lsFGDw8_7yoY3eKyh8M
+id: hrflow_medical_plans
+label: 'HRFlow medical plans'
+category: HRFlow
+likert: false
+options: ''

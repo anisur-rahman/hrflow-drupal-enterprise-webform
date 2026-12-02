@@ -1,0 +1,13 @@
+{#
+/**
+ * @file
+ * Wizard progress wrapper: step indicator plus a percentage for screen
+ * magnifier users who cannot see the whole bar.
+ */
+#}
+<div class="webform-progress hrflow-wizard-progress">
+  {{ bar }}
+  {% if percentage %}
+    <p class="usa-hint hrflow-wizard-progress__percentage">{{ 'Progress:'|t }} <span data-webform-progress-percentage>{{ percentage }}</span></p>
+  {% endif %}
+</div>

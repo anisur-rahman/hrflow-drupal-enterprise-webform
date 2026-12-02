@@ -1,0 +1,4 @@
+.hrflow-demo-banner, .usa-header, .usa-footer, .usa-skipnav, .hrflow-actions, .form-actions, .usa-breadcrumb, .region--content-top .tabs { display: none !important; }
+body { font-size: 11pt; color: #000; }
+a[href]::after { content: ""; }
+.hrflow-main { padding: 0; }

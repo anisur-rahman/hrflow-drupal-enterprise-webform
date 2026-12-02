@@ -1,0 +1,12 @@
+{
+  "name": "hrflow-uswds-theme",
+  "private": true,
+  "description": "Build pipeline for the HRFlow black-and-white USWDS Drupal theme.",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@uswds/uswds": "3.13.0",
+    "sass": "1.83.4"
+  }
+}

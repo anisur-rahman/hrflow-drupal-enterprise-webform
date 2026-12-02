@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.hrflow_resource.field_hrflow_body
+    - node.type.hrflow_resource
+  module:
+    - text
+    - user
+id: node.hrflow_resource.default
+targetEntityType: node
+bundle: hrflow_resource
+mode: default
+content:
+  field_hrflow_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  links: true

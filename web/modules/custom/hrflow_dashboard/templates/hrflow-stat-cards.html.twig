@@ -1,0 +1,14 @@
+{#
+/**
+ * @file
+ * Key figures. Variables: stats (label, value, emphasis).
+ */
+#}
+<ul class="hrflow-stats" aria-label="{{ 'Key figures'|t }}">
+  {% for stat in stats %}
+    <li class="hrflow-stat{{ stat.emphasis ? ' hrflow-stat--emphasis' }}">
+      <span class="hrflow-stat__value">{{ stat.value }}</span>
+      <span class="hrflow-stat__label">{{ stat.label }}</span>
+    </li>
+  {% endfor %}
+</ul>

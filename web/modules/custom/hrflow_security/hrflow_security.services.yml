@@ -1,0 +1,10 @@
+services:
+  _defaults:
+    autowire: true
+  hrflow_security.field_policy:
+    class: Drupal\hrflow_security\FieldAccessPolicy
+  Drupal\hrflow_security\FieldAccessPolicy: '@hrflow_security.field_policy'
+  hrflow_security.response_headers:
+    class: Drupal\hrflow_security\EventSubscriber\SecurityHeadersSubscriber
+    tags:
+      - { name: event_subscriber }

@@ -1,0 +1,17 @@
+{% if items %}
+  <nav class="usa-pagination" aria-label="{{ 'Pagination'|t }}">
+    <ul class="usa-pagination__list">
+      {% if items.previous %}
+        <li class="usa-pagination__item usa-pagination__arrow"><a href="{{ items.previous.href }}" class="usa-pagination__link usa-pagination__previous-page" aria-label="{{ 'Previous page'|t }}"><span class="usa-pagination__link-text">{{ 'Previous'|t }}</span></a></li>
+      {% endif %}
+      {% for key, item in items.pages %}
+        <li class="usa-pagination__item usa-pagination__page-no">
+          <a href="{{ item.href }}" class="usa-pagination__button{{ current == key ? ' usa-current' }}" aria-label="{{ 'Page @n'|t({'@n': key}) }}"{% if current == key %} aria-current="page"{% endif %}>{{ key }}</a>
+        </li>
+      {% endfor %}
+      {% if items.next %}
+        <li class="usa-pagination__item usa-pagination__arrow"><a href="{{ items.next.href }}" class="usa-pagination__link usa-pagination__next-page" aria-label="{{ 'Next page'|t }}"><span class="usa-pagination__link-text">{{ 'Next'|t }}</span></a></li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}

@@ -1,0 +1,23 @@
+tracking_prefix: HRF
+benefits:
+  medical:
+    waive: 0
+    employee_only: 150
+    employee_spouse: 325
+    family: 450
+  dental: 25
+  vision: 15
+  supplemental_life: 12
+  fsa_annual_max: 3300
+equipment:
+  items:
+    laptop_standard: { label: 'Standard laptop', price: 1200 }
+    laptop_developer: { label: 'Developer workstation laptop', price: 2400 }
+    docking_station: { label: 'Docking station', price: 250 }
+    mobile_phone: { label: 'Mobile phone', price: 800 }
+    headset: { label: 'Noise-cancelling headset', price: 150 }
+    ergonomic_chair: { label: 'Ergonomic chair', price: 450 }
+  monitor_price: 350
+  monitor_max: 2
+  home_office_kit_price: 300
+  justification_threshold: 2000

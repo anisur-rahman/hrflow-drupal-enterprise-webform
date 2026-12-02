@@ -1,0 +1,9 @@
+name: 'HRFlow Dashboards'
+type: module
+description: 'Landing page, HR/manager/finance/IT dashboards (Views), departments directory and catalog pages.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - drupal:views
+  - hrflow:hrflow_audit
+  - hrflow:hrflow_workflow

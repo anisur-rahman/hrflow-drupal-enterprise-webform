@@ -1,0 +1,4 @@
+bypass hrflow field restrictions:
+  title: 'Bypass HRFlow field-level restrictions'
+  description: 'See every field of every application, including restricted PII. Grant to system administrators only.'
+  restrict access: true

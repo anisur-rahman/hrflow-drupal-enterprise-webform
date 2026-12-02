@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Role dashboard.
+ *
+ * Variables: role, scope, stats, stages (stage, label, count), queue_title,
+ * queue, all.
+ */
+#}
+<div class="hrflow-dashboard hrflow-dashboard--{{ role }}">
+  {% if scope %}<p class="usa-hint">{{ scope }}</p>{% endif %}
+  {{ {'#theme': 'hrflow_stat_cards', '#stats': stats} }}
+
+  <section aria-labelledby="hrflow-queue-heading">
+    <h2 id="hrflow-queue-heading">{{ queue_title }}</h2>
+    {{ queue }}
+  </section>
+
+  <section aria-labelledby="hrflow-stages-heading">
+    <h2 id="hrflow-stages-heading">{{ 'Applications by stage'|t }}</h2>
+    <table class="usa-table usa-table--borderless usa-table--compact">
+      <caption class="usa-sr-only">{{ 'Number of applications you can see in each workflow stage'|t }}</caption>
+      <thead><tr><th scope="col">{{ 'Stage'|t }}</th><th scope="col">{{ 'Applications'|t }}</th></tr></thead>
+      <tbody>
+        {% for s in stages %}
+          <tr><th scope="row">{{ s.label }}</th><td>{{ s.count }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="hrflow-all-heading">
+    <h2 id="hrflow-all-heading">{{ 'All applications you can access'|t }}</h2>
+    {{ all }}
+  </section>
+</div>

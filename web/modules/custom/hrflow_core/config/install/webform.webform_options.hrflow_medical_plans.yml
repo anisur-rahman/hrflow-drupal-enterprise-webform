@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - hrflow_core
+id: hrflow_medical_plans
+label: 'HRFlow medical plans'
+category: HRFlow
+likert: false
+options: ''

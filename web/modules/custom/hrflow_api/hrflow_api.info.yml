@@ -1,0 +1,10 @@
+name: 'HRFlow API'
+type: module
+description: 'Versioned REST API (core REST) for onboarding applications and workflow decisions, with OpenAPI description.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - drupal:basic_auth
+  - drupal:rest
+  - drupal:serialization
+  - hrflow:hrflow_workflow

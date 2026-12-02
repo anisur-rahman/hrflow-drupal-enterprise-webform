@@ -1,0 +1,10 @@
+hrflow_workflow.settings:
+  type: config_object
+  label: 'HRFlow workflow settings'
+  mapping:
+    finance_threshold:
+      type: integer
+      label: 'Finance approval threshold (USD)'
+    rejection_comment_min_length:
+      type: integer
+      label: 'Minimum rejection reason length'

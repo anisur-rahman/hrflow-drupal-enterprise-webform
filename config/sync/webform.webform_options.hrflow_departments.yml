@@ -1,0 +1,14 @@
+uuid: 2e16a224-ab50-4042-bcb5-176f8faf4205
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - hrflow_core
+_core:
+  default_config_hash: efhvfNaSG5Bz0dSYVBP0MJQyISDT0w60WF299adL0iI
+id: hrflow_departments
+label: 'HRFlow departments'
+category: HRFlow
+likert: false
+options: ''

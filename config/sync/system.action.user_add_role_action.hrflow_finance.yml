@@ -1,0 +1,14 @@
+uuid: 77246dcd-f0b8-4ca2-ac69-cfb5d8fc3031
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hrflow_finance
+  module:
+    - user
+id: user_add_role_action.hrflow_finance
+label: 'Add the Finance specialist role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: hrflow_finance

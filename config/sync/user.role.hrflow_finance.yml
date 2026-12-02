@@ -1,0 +1,31 @@
+uuid: 74654d00-69e9-4a5f-807d-c5d06fa75072
+langcode: en
+status: true
+dependencies:
+  config:
+    - rest.resource.hrflow_application
+    - rest.resource.hrflow_application_collection
+    - rest.resource.hrflow_application_decision
+  module:
+    - hrflow_api
+    - hrflow_dashboard
+    - hrflow_reports
+    - hrflow_workflow
+    - rest
+    - system
+_core:
+  default_config_hash: nOIbyRRTO7H6MNwZ0eZjHOBXfpoS-r3g7ACBE4ex8us
+id: hrflow_finance
+label: 'Finance specialist'
+weight: 6
+is_admin: false
+permissions:
+  - 'access content'
+  - 'access hrflow finance dashboard'
+  - 'decide hrflow finance review'
+  - 'export hrflow reports'
+  - 'restful get hrflow_application'
+  - 'restful get hrflow_application_collection'
+  - 'restful post hrflow_application_decision'
+  - 'view any hrflow application'
+  - 'view hrflow api documentation'

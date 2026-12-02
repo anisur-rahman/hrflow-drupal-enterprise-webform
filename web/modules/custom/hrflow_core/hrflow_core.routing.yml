@@ -1,0 +1,7 @@
+hrflow_core.settings:
+  path: '/admin/config/hrflow/settings'
+  defaults:
+    _form: '\Drupal\hrflow_core\Form\SettingsForm'
+    _title: 'HRFlow settings'
+  requirements:
+    _permission: 'administer hrflow'

@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Landing page. Variables: cards (title, text, url), authenticated, login_url.
+ */
+#}
+<div class="hrflow-home">
+  <section class="hrflow-hero" aria-labelledby="hrflow-hero-heading">
+    <h2 id="hrflow-hero-heading" class="hrflow-hero__heading">{{ 'Employee onboarding, from offer to first day'|t }}</h2>
+    <p class="usa-intro">{{ 'Submit your onboarding information once. HR, your manager, Finance and IT review it in order, and you can follow every step.'|t }}</p>
+    {% if not authenticated %}
+      <p><a class="usa-button usa-button--big" href="{{ login_url }}">{{ 'Sign in to start'|t }}</a></p>
+    {% endif %}
+  </section>
+  {% if cards %}
+    <h2>{{ authenticated ? 'Your tasks'|t : 'Information'|t }}</h2>
+    <ul class="usa-card-group">
+      {% for card in cards %}
+        <li class="usa-card tablet:grid-col-6 desktop:grid-col-4">
+          <div class="usa-card__container">
+            <div class="usa-card__header"><h3 class="usa-card__heading"><a href="{{ card.url }}">{{ card.title }}</a></h3></div>
+            <div class="usa-card__body"><p>{{ card.text }}</p></div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>

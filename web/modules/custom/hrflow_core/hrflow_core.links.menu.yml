@@ -1,0 +1,6 @@
+hrflow_core.admin:
+  title: 'HRFlow'
+  description: 'HRFlow Enterprise eForms configuration.'
+  route_name: hrflow_core.settings
+  parent: system.admin_config
+  weight: -20

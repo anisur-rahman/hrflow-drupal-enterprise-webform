@@ -1,0 +1,7 @@
+onboarding:
+  js:
+    js/onboarding.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/drupalSettings

@@ -1,0 +1,22 @@
+uuid: bbb58049-16fb-4045-8f71-13f14a0f2141
+langcode: en
+status: true
+dependencies:
+  module:
+    - basic_auth
+    - hrflow_api
+    - serialization
+    - user
+_core:
+  default_config_hash: dduOmw1482oExuLy67Npz_RDjY-jESedbwr05fWJbBI
+id: hrflow_application_collection
+plugin_id: hrflow_application_collection
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - basic_auth
+    - cookie

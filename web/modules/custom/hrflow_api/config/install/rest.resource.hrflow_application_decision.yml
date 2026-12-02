@@ -1,0 +1,19 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - basic_auth
+    - hrflow_api
+    - serialization
+    - user
+id: hrflow_application_decision
+plugin_id: hrflow_application_decision
+granularity: resource
+configuration:
+  methods:
+    - POST
+  formats:
+    - json
+  authentication:
+    - basic_auth
+    - cookie

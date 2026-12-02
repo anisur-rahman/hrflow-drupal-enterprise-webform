@@ -1,0 +1,29 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - hrflow_api
+  - hrflow_audit
+  - hrflow_core
+  - hrflow_dashboard
+  - hrflow_reports
+  - hrflow_workflow
+  - node
+  - rest
+id: hrflow_admin
+label: HRFlow administrator
+weight: 9
+is_admin: false
+permissions:
+- access content
+- access hrflow finance dashboard
+- access hrflow hr dashboard
+- access hrflow it dashboard
+- access hrflow manager dashboard
+- administer hrflow
+- export hrflow reports
+- restful get hrflow_application
+- restful get hrflow_application_collection
+- view any hrflow application
+- view hrflow api documentation
+- view hrflow audit log

@@ -1,0 +1,203 @@
+<?php
+
+/**
+ * @file
+ * Preprocess functions for the HRFlow USWDS theme.
+ *
+ * Form controls get USWDS classes here (rather than by copying dozens of core
+ * templates) so Drupal, Webform and Views forms all render consistently.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Template\Attribute;
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function hrflow_uswds_preprocess_html(array &$variables): void {
+  $variables['attributes']['class'][] = 'hrflow';
+  $route = (string) \Drupal::routeMatch()->getRouteName();
+  $variables['attributes']['class'][] = 'route--' . str_replace(['.', '_'], '-', $route);
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function hrflow_uswds_preprocess_page(array &$variables): void {
+  $variables['site_name'] = \Drupal::config('system.site')->get('name');
+  $variables['site_slogan'] = \Drupal::config('system.site')->get('slogan');
+  $theme_path = \Drupal::service('extension.list.theme')->getPath('hrflow_uswds');
+  $variables['close_icon'] = base_path() . $theme_path . '/assets/uswds/img/usa-icons/close.svg';
+  $variables['logo_url'] = base_path() . $theme_path . '/logo.svg';
+  $variables['#cache']['tags'][] = 'config:system.site';
+}
+
+/**
+ * Implements hook_preprocess_input().
+ */
+function hrflow_uswds_preprocess_input(array &$variables): void {
+  // Text-like element types styled as usa-input.
+  $text_inputs = ['textfield', 'email', 'tel', 'number', 'date', 'password', 'search', 'url', 'entity_autocomplete', 'webform_email_confirm'];
+  $element = $variables['element'];
+  $type = $element['#type'] ?? '';
+  $has_error = !empty($element['#errors']);
+  $classes = [];
+  if (in_array($type, $text_inputs, TRUE) || in_array($element['#attributes']['type'] ?? '', ['text', 'email', 'tel', 'number', 'date', 'password', 'url', 'search'], TRUE)) {
+    $classes[] = 'usa-input';
+    if ($has_error) {
+      $classes[] = 'usa-input--error';
+    }
+  }
+  elseif ($type === 'checkbox') {
+    $classes[] = 'usa-checkbox__input';
+  }
+  elseif ($type === 'radio') {
+    $classes[] = 'usa-radio__input';
+  }
+  elseif (in_array($type, ['submit', 'button'], TRUE)) {
+    $classes[] = 'usa-button';
+    $existing = (array) ($variables['attributes']['class'] ?? []);
+    $secondary = array_intersect(['webform-button--previous', 'webform-button--draft', 'webform-button--reset', 'button--danger'], $existing)
+      || (($element['#button_type'] ?? '') !== 'primary' && !array_intersect(['webform-button--next', 'webform-button--submit', 'webform-button--preview', 'button--primary'], $existing));
+    if ($secondary) {
+      $classes[] = 'usa-button--outline';
+    }
+  }
+  elseif ($type === 'file' || ($element['#attributes']['type'] ?? '') === 'file') {
+    $classes[] = 'usa-file-input__input';
+  }
+  if ($classes) {
+    $variables['attributes']['class'] = array_values(array_unique(array_merge((array) ($variables['attributes']['class'] ?? []), $classes)));
+  }
+  if ($has_error) {
+    $variables['attributes']['aria-invalid'] = 'true';
+  }
+}
+
+/**
+ * Implements hook_preprocess_select().
+ */
+function hrflow_uswds_preprocess_select(array &$variables): void {
+  $variables['attributes']['class'][] = 'usa-select';
+  if (!empty($variables['element']['#errors'])) {
+    $variables['attributes']['class'][] = 'usa-input--error';
+    $variables['attributes']['aria-invalid'] = 'true';
+  }
+}
+
+/**
+ * Implements hook_preprocess_textarea().
+ */
+function hrflow_uswds_preprocess_textarea(array &$variables): void {
+  $variables['attributes']['class'][] = 'usa-textarea';
+  if (!empty($variables['element']['#errors'])) {
+    $variables['attributes']['class'][] = 'usa-input--error';
+    $variables['attributes']['aria-invalid'] = 'true';
+  }
+}
+
+/**
+ * Implements hook_preprocess_form_element().
+ */
+function hrflow_uswds_preprocess_form_element(array &$variables): void {
+  $element = $variables['element'];
+  $type = $element['#type'] ?? '';
+  $variables['uswds_type'] = in_array($type, ['checkbox', 'radio'], TRUE) ? $type : 'default';
+  if ($variables['uswds_type'] !== 'default') {
+    $variables['attributes']['class'][] = 'usa-' . $type;
+    if (isset($variables['label'])) {
+      $variables['label']['#attributes']['class'][] = 'usa-' . $type . '__label';
+    }
+  }
+  else {
+    $variables['attributes']['class'][] = 'usa-form-group';
+    if (!empty($variables['errors'])) {
+      $variables['attributes']['class'][] = 'usa-form-group--error';
+    }
+    if (isset($variables['label'])) {
+      $variables['label']['#attributes']['class'][] = 'usa-label';
+      if (!empty($variables['errors'])) {
+        $variables['label']['#attributes']['class'][] = 'usa-label--error';
+      }
+    }
+  }
+  if (!empty($variables['description']['attributes'])) {
+    $variables['description']['attributes']->addClass('usa-hint');
+  }
+}
+
+/**
+ * Implements hook_preprocess_fieldset().
+ */
+function hrflow_uswds_preprocess_fieldset(array &$variables): void {
+  $variables['attributes']['class'][] = 'usa-fieldset';
+  $variables['legend']['attributes'] = $variables['legend']['attributes'] ?? new Attribute();
+  $variables['legend']['attributes']->addClass('usa-legend');
+  if (!empty($variables['errors'])) {
+    $variables['attributes']['class'][] = 'usa-form-group--error';
+  }
+}
+
+/**
+ * Implements hook_preprocess_table().
+ */
+function hrflow_uswds_preprocess_table(array &$variables): void {
+  $variables['attributes']['class'][] = 'usa-table';
+  $variables['attributes']['class'][] = 'usa-table--borderless';
+}
+
+/**
+ * Implements hook_preprocess_status_messages().
+ */
+function hrflow_uswds_preprocess_status_messages(array &$variables): void {
+  $variables['uswds_types'] = [
+    'status' => 'success',
+    'warning' => 'warning',
+    'error' => 'error',
+    'info' => 'info',
+  ];
+}
+
+/**
+ * Implements hook_preprocess_webform_progress_bar().
+ *
+ * Converts Webform wizard progress into steps for the step-indicator SDC.
+ */
+function hrflow_uswds_preprocess_webform_progress_bar(array &$variables): void {
+  $steps = [];
+  $current = (int) $variables['current_index'];
+  foreach (array_values($variables['progress']) as $index => $page) {
+    $steps[] = [
+      'label' => (string) $page['title'],
+      'status' => $index < $current ? 'complete' : ($index === $current ? 'current' : 'incomplete'),
+    ];
+  }
+  $variables['steps'] = $steps;
+  $variables['current_number'] = $current + 1;
+}
+
+/**
+ * Implements hook_preprocess_webform_progress_tracker().
+ */
+function hrflow_uswds_preprocess_webform_progress_tracker(array &$variables): void {
+  hrflow_uswds_preprocess_webform_progress_bar($variables);
+}
+
+/**
+ * Implements hook_preprocess_menu().
+ */
+function hrflow_uswds_preprocess_menu(array &$variables): void {
+  $current = \Drupal::service('path.current')->getPath();
+  $alias = \Drupal::service('path_alias.manager')->getAliasByPath($current);
+  $front = \Drupal::config('system.site')->get('page.front');
+  foreach ($variables['items'] as &$item) {
+    $path = $item['url']->toString();
+    $exact = $path === $alias || $path === $current;
+    // The front page link is only current on the front page itself; other
+    // links are also current on their sub-pages (e.g. a dashboard's items).
+    $is_front = $path === '/' || $path === base_path() || $path === $front;
+    $item['is_current'] = $exact || (!$is_front && str_starts_with($alias . '/', rtrim($path, '/') . '/'));
+  }
+  $variables['#cache']['contexts'][] = 'url.path';
+}

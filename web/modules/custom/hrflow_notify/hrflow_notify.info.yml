@@ -1,0 +1,7 @@
+name: 'HRFlow Notifications'
+type: module
+description: 'Email notifications to applicants and the reviewers of the next approval stage.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - hrflow:hrflow_workflow

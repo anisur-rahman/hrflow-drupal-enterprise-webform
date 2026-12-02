@@ -1,0 +1,69 @@
+hrflow_dashboard.home:
+  path: '/hrflow'
+  defaults:
+    _controller: '\Drupal\hrflow_dashboard\Controller\DashboardController::home'
+    _title: 'HRFlow Enterprise eForms'
+  requirements:
+    # Public landing page: it lists only links the visitor may access.
+    _access: 'TRUE'
+
+hrflow_dashboard.hr:
+  path: '/hrflow/dashboard/hr'
+  defaults:
+    _controller: '\Drupal\hrflow_dashboard\Controller\DashboardController::dashboard'
+    _title: 'HR dashboard'
+    role: hr
+  requirements:
+    _permission: 'access hrflow hr dashboard'
+  options:
+    no_cache: TRUE
+
+hrflow_dashboard.manager:
+  path: '/hrflow/dashboard/manager'
+  defaults:
+    _controller: '\Drupal\hrflow_dashboard\Controller\DashboardController::dashboard'
+    _title: 'Manager dashboard'
+    role: manager
+  requirements:
+    _permission: 'access hrflow manager dashboard'
+  options:
+    no_cache: TRUE
+
+hrflow_dashboard.finance:
+  path: '/hrflow/dashboard/finance'
+  defaults:
+    _controller: '\Drupal\hrflow_dashboard\Controller\DashboardController::dashboard'
+    _title: 'Finance dashboard'
+    role: finance
+  requirements:
+    _permission: 'access hrflow finance dashboard'
+  options:
+    no_cache: TRUE
+
+hrflow_dashboard.it:
+  path: '/hrflow/dashboard/it'
+  defaults:
+    _controller: '\Drupal\hrflow_dashboard\Controller\DashboardController::dashboard'
+    _title: 'IT dashboard'
+    role: it
+  requirements:
+    _permission: 'access hrflow it dashboard'
+  options:
+    no_cache: TRUE
+
+hrflow_dashboard.departments:
+  path: '/hrflow/departments'
+  defaults:
+    _controller: '\Drupal\hrflow_dashboard\Controller\DirectoryController::departments'
+    _title: 'Departments directory'
+  requirements:
+    _user_is_logged_in: 'TRUE'
+
+hrflow_dashboard.catalog:
+  path: '/hrflow/catalog'
+  defaults:
+    _controller: '\Drupal\hrflow_dashboard\Controller\DirectoryController::catalog'
+    _title: 'Equipment and benefits catalog'
+  requirements:
+    # Public price catalog; it contains no personal data.
+    _access: 'TRUE'
