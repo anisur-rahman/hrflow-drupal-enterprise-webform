@@ -40,6 +40,9 @@ async function expectStep(page, number: number, title: string) {
   const heading = page.locator('.usa-step-indicator__heading');
   await expect(heading).toContainText(`${number}`);
   await expect(heading).toContainText(title);
+  // Wait until Drupal behaviors (AJAX, file auto-upload, HRFlow hints) have
+  // attached on this page; acting earlier races on slow CI machines.
+  await expect(page.locator('form.webform-submission-employee-onboarding-form[data-once~="hrflow-equipment"]')).toBeAttached();
 }
 
 test.describe('Employee onboarding wizard', () => {
@@ -88,7 +91,9 @@ test.describe('Employee onboarding wizard', () => {
     await expectStep(page, 3, 'Employment information');
     const division = page.getByLabel('Division');
     const allDivisions = await division.locator('option').count();
+    const divisionsLoaded = page.waitForResponse((r) => r.url().includes('ajax_form=1') && r.request().method() === 'POST');
     await page.getByLabel('Department').selectOption({ label: 'Information Technology' });
+    await divisionsLoaded;
     await expect(page.locator('#hrflow-division-wrapper')).toContainText('Showing divisions in Information Technology');
     await expect(division.locator('option')).toHaveCount(4);
     expect(allDivisions).toBeGreaterThan(4);
